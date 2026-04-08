@@ -72,13 +72,13 @@ function HeroSection() {
             <div className="relative">
               {/* Glow effect behind device */}
               <div className="absolute -inset-8 rounded-[3rem] bg-zinc-800/30 blur-2xl" />
-              <div className="relative overflow-hidden rounded-[1.5rem] border border-zinc-700/50 bg-zinc-900 shadow-2xl ring-1 ring-white/5">
+              <div className="relative">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/screenshots/hero-device.svg"
+                  src="/screenshots/main_ss.png"
                   alt="SurfacePro app measuring a surface"
-                  width={300}
-                  height={600}
+                  width={400}
+                  height={800}
                   className="block"
                 />
               </div>
