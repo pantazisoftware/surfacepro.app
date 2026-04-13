@@ -53,7 +53,7 @@ function HeroSection() {
 
             <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
               <a
-                href="https://apps.apple.com/app/surfacepro"
+                href="https://apps.apple.com/us/app/surfacepro-area-measure/id6761861093"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex h-12 items-center gap-2.5 rounded-full bg-white px-6 text-black transition-opacity hover:opacity-80"
@@ -526,7 +526,7 @@ function CTASection() {
         </p>
         <div className="mt-8 flex flex-col items-center gap-3">
           <a
-            href="https://apps.apple.com/app/surfacepro"
+            href="https://apps.apple.com/us/app/surfacepro-area-measure/id6761861093"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex h-12 items-center gap-2.5 rounded-full bg-white px-6 text-black transition-opacity hover:opacity-80"
