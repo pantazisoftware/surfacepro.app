@@ -3,10 +3,10 @@
 import { useRef, useState, useCallback, useEffect } from "react";
 
 const screenshots = [
-  { src: "/screenshots/1.png", alt: "AR measurement mode" },
-  { src: "/screenshots/2.png", alt: "GPS satellite map view" },
-  { src: "/screenshots/3.png", alt: "Saved measurements list" },
-  { src: "/screenshots/4.png", alt: "Detailed measurement report" },
+  { src: "/screenshots/1.webp", alt: "AR measurement mode" },
+  { src: "/screenshots/2.webp", alt: "GPS satellite map view" },
+  { src: "/screenshots/3.webp", alt: "Saved measurements list" },
+  { src: "/screenshots/4.webp", alt: "Detailed measurement report" },
 ];
 
 export function ScreenshotsCarousel() {

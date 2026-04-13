@@ -43,21 +43,14 @@ export const metadata: Metadata = {
     title: "SurfacePro — Professional Surface Measurement for iOS",
     description:
       "Measure any surface area using your iPhone camera or GPS. AR and GPS modes with LiDAR support, export to PDF/KML/GPX.",
-    images: [
-      {
-        url: "/og-image.svg",
-        width: 1200,
-        height: 630,
-        alt: "SurfacePro — Measure any surface with your iPhone",
-      },
-    ],
+    images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: "SurfacePro — Measure any surface with your iPhone" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "SurfacePro — Professional Surface Measurement for iOS",
     description:
       "Measure any surface area using your iPhone camera or GPS. AR and GPS modes with LiDAR support.",
-    images: ["/og-image.svg"],
+    images: ["/opengraph-image.png"],
   },
   alternates: {
     canonical: siteUrl,
@@ -68,6 +61,8 @@ export const metadata: Metadata = {
       { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
       { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
       { url: "/favicon-48x48.png", sizes: "48x48", type: "image/png" },
+      { url: "/android-chrome-96x96.png", sizes: "96x96", type: "image/png" },
+      { url: "/android-chrome-192x192.png", sizes: "192x192", type: "image/png" },
     ],
     apple: [
       { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
@@ -94,7 +89,7 @@ function Header() {
       >
         <Link href="/" className="flex items-center gap-2 font-semibold tracking-tight text-white">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo.png" alt="" width={28} height={28} className="rounded-md" aria-hidden="true" />
+          <img src="/logo.webp" alt="SurfacePro logo" width={28} height={28} className="rounded-md" />
           SurfacePro
         </Link>
         <ul className="flex items-center gap-6 text-sm text-zinc-400">
@@ -135,13 +130,17 @@ function Footer() {
           <div className="sm:col-span-2">
             <div className="flex items-center gap-2">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/logo.png" alt="" width={24} height={24} className="rounded-md" aria-hidden="true" />
+              <img src="/logo.webp" alt="SurfacePro logo" width={24} height={24} className="rounded-md" />
               <span className="font-semibold text-white">SurfacePro</span>
             </div>
             <p className="mt-3 max-w-xs text-sm leading-relaxed">
               Professional surface measurement for iOS. AR and GPS modes,
               PDF export, LiDAR support. No subscription.
             </p>
+            <a href="https://webscore.now/trust/surfacepro.app" target="_blank" rel="noopener noreferrer" className="mt-4 inline-block">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="https://webscore.now/api/badge/cmnqk5mxq001is8l8ckjbbgqg?theme=dark&style=checkmark" alt="WebScore Trust Badge" width={200} height={48} />
+            </a>
           </div>
           <div>
             <p className="text-xs font-medium uppercase tracking-wider text-zinc-500">Legal</p>

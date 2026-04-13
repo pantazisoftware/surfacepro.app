@@ -75,7 +75,7 @@ function HeroSection() {
               <div className="relative">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/screenshots/main_ss.png"
+                  src="/screenshots/main_ss.webp"
                   alt="SurfacePro app measuring a surface"
                   width={400}
                   height={800}
@@ -546,8 +546,35 @@ function CTASection() {
 }
 
 export default function Home() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: "SurfacePro",
+    alternateName: "SurfacePro — Area Measure",
+    applicationCategory: "UtilitiesApplication",
+    operatingSystem: "iOS 17.0+",
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "USD",
+      description: "Free to try. One-time purchase for Pro features.",
+    },
+    description:
+      "Measure any surface area using your iPhone camera or GPS. AR and GPS modes with LiDAR support, export to PDF/KML/GPX.",
+    url: "https://surfacepro.app",
+    downloadUrl:
+      "https://apps.apple.com/us/app/surfacepro-area-measure/id6761861093",
+    screenshot: "https://surfacepro.app/screenshots/main_ss.webp",
+    featureList:
+      "AR Measurement, GPS Measurement, LiDAR Enhanced, Multi-Polygon Support, PDF/KML/GPX Export, Diagram Annotations",
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <HeroSection />
       <ModesSection />
       <FeaturesSection />
