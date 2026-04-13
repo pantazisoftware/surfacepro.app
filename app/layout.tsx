@@ -43,14 +43,14 @@ export const metadata: Metadata = {
     title: "SurfacePro — Professional Surface Measurement for iOS",
     description:
       "Measure any surface area using your iPhone camera or GPS. AR and GPS modes with LiDAR support, export to PDF/KML/GPX.",
-    images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: "SurfacePro — Measure any surface with your iPhone" }],
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "SurfacePro — Measure any surface with your iPhone" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "SurfacePro — Professional Surface Measurement for iOS",
     description:
       "Measure any surface area using your iPhone camera or GPS. AR and GPS modes with LiDAR support.",
-    images: ["/opengraph-image.png"],
+    images: ["/og-image.png"],
   },
   alternates: {
     canonical: siteUrl,
