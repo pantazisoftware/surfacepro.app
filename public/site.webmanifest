@@ -1,6 +1,8 @@
 {
   "name": "SurfacePro",
   "short_name": "SurfacePro",
+  "description": "Measure rooms, roofs, lawns and land with your phone.",
+  "start_url": "/",
   "icons": [
     {
       "src": "/android-chrome-72x72.png",

@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# earlier versions and full-size originals, kept on this computer only
+/.backup/
+/renders/

@@ -4,7 +4,9 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build && node scripts/externalize-inline-scripts.mjs",
+    "hero": "node scripts/hero-layers.mjs",
+    "cta": "node scripts/cta-image.mjs",
     "start": "next start",
     "lint": "eslint"
   },

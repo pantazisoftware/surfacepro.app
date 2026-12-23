@@ -1,113 +1,638 @@
 @import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
 
-@custom-variant dark (&:is(.dark *));
+/* Stands in until Inter has loaded. Never wider than Inter at any weight, so no line wraps for a moment and no button overflows.
+   The one that Next.js makes has a single width for all weights and is up to 18% too wide in titles, so --font-sans names
+   Inter itself and not var(--font-inter), which has that one in it. */
+@font-face { font-family: "Inter Near"; font-weight: 100 450; src: local("Arial"), local("ArialMT"); size-adjust: 93%; ascent-override: 104.17%; descent-override: 25.94%; line-gap-override: 0%; }
+@font-face { font-family: "Inter Near"; font-weight: 451 549; src: local("Arial"), local("ArialMT"); size-adjust: 94%; ascent-override: 103.06%; descent-override: 25.66%; line-gap-override: 0%; }
+@font-face { font-family: "Inter Near"; font-weight: 550 900; src: local("Arial Bold"), local("Arial-BoldMT"); size-adjust: 90.5%; ascent-override: 107.04%; descent-override: 26.65%; line-gap-override: 0%; }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
-}
-
-:root {
-  --background: oklch(0.985 0.002 247);
-  --foreground: oklch(0.145 0.005 247);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0.005 247);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0.005 247);
-  --primary: oklch(0.205 0.015 247);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.96 0.002 247);
-  --secondary-foreground: oklch(0.205 0.015 247);
-  --muted: oklch(0.96 0.002 247);
-  --muted-foreground: oklch(0.45 0.005 247);
-  --accent: oklch(0.96 0.002 247);
-  --accent-foreground: oklch(0.205 0.015 247);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.88 0.005 247);
-  --input: oklch(0.88 0.005 247);
-  --ring: oklch(0.708 0.005 247);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0.002 247);
-  --sidebar-foreground: oklch(0.145 0.005 247);
-  --sidebar-primary: oklch(0.205 0.015 247);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.96 0.002 247);
-  --sidebar-accent-foreground: oklch(0.205 0.015 247);
-  --sidebar-border: oklch(0.88 0.005 247);
-  --sidebar-ring: oklch(0.708 0.005 247);
+@theme {
+  --color-ink: #1d1d1f;
+  --color-soft: #6e6e73;
+  --color-line: #d2d2d7;
+  --color-mist: #f5f5f7;
+  --color-blue: #0071e3;
+  --color-link: #0066cc;
+  --font-sans: "Inter", "Inter Near", system-ui, sans-serif;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
-  * {
-    @apply border-border outline-ring/50;
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; }
+  html { font-kerning: normal; font-synthesis: none; text-rendering: optimizeLegibility; }
+  /* Inter is tuned below. On Apple devices (data-font, set in layout.tsx) the text is SF Pro Display: the system's own SF, which
+     Safari and Firefox call -apple-system and Chrome BlinkMacSystemFont, held at its Display cut at every size. SF is spaced
+     tighter by itself, small sizes most, and closes up after a comma, so it gets that space back. */
+  :root { --sf-text: 0em; --sf-title: 0em; --sf-tag: 0em; --word: 1; --gap: 0em; }
+  :root[data-font="sf"] { --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif; --sf-text: 0.036em; --sf-title: 0.015em; --sf-tag: 0.021em; --word: -1.25; --gap: 0.05em; --semi: 600; --medium: 500; }
+  @media (min-width: 1000px) { :root[data-font="sf"] { --sf-tag: 0.006em; } }
+  :root[data-font="sf"] body { font-variation-settings: "opsz" 28; }
+  body { background: #fff; color: var(--color-ink); font-family: var(--font-sans); font-optical-sizing: auto; font-variant-numeric: lining-nums; font-size: 1.0625rem; line-height: 1.5; letter-spacing: calc(-0.011em + var(--sf-text)); word-spacing: calc(var(--gap) * 0.6); }
+  /* Digits of one width where numbers count up or stand in columns. Not everywhere: Inter then also widens hyphens, commas, periods and spaces. */
+  svg, form, table, .stage, .aerial, .aerial-pill, .geo { font-variant-numeric: tabular-nums lining-nums; }
+  label > span, legend, form button, .link, .geo-note, .geo-pill { font-variant-numeric: lining-nums; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  button { cursor: pointer; }
+  ::selection { background: #b3d7ff; color: var(--color-ink); }
+  :focus-visible { outline: 3px solid #4aa3ff; outline-offset: 3px; border-radius: 8px; }
+}
+
+@layer components {
+  .wrap { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 2.5rem); }
+  .section { padding-block: clamp(4.25rem, 7vw, 6.5rem); }
+  .section-cut { padding-bottom: 0; }
+  .cut-phones { display: block; width: clamp(640px, (100svh - 200px) * 1.326, 980px); max-width: 100%; height: auto; margin-inline: auto; }
+  @media (max-width: 639px) { .cut-phones { width: 106%; max-width: none; margin-inline: -3%; } }
+  /* Type scale. The optical size axis tightens large text by itself, but large titles still need less space than text.
+     Tracking is set per size: an inherited em value would arrive as fixed pixels. Titles are set tight, word gaps included. */
+  /* Page titles: the section title one step larger, the same on every page. */
+  .title-xl, .title-hero { font-size: clamp(2.5rem, 11vw, 3.25rem); font-weight: var(--semi, 620); line-height: 1.05; letter-spacing: calc(-0.034em + var(--sf-title)); word-spacing: calc(-0.03em * var(--word)); text-wrap: balance; }
+  .title-xl { max-width: 15em; }
+  .title-hero { padding-inline: 1rem; }
+  .title { font-size: clamp(2.25rem, 5.2vw, 4.25rem); font-weight: var(--semi, 620); line-height: 1.05; letter-spacing: calc(-0.032em + var(--sf-title)); word-spacing: calc(-0.03em * var(--word)); }
+  .title-sm { font-size: 1.75rem; font-weight: 600; line-height: 1.2; letter-spacing: calc(-0.022em + var(--sf-title)); }
+  .tagline { font-size: clamp(1.3rem, 2.4vw, 1.875rem); font-weight: 500; line-height: 1.3; letter-spacing: calc(-0.012em + var(--sf-tag)); word-spacing: var(--gap); text-wrap: balance; }
+  .text-fine { font-size: 0.84rem; line-height: 1.45; letter-spacing: calc(-0.003em + var(--sf-text)); }
+
+  .tagline-rest { color: #86868b; }
+
+  .site-nav ul { display: flex; align-items: center; gap: clamp(0.9rem, 2.1vw, 1.75rem); white-space: nowrap; }
+  .site-nav a { opacity: 0.8; }
+  .site-nav a:hover { opacity: 1; }
+
+  /* Languages: a flag in the header that opens a list, and all of them in a row in the footer. */
+  .flag { flex: none; display: block; }
+  .lang-menu { position: relative; margin-left: 0.5rem; }
+  .lang-menu summary { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -11px; border-radius: 50%; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; }
+  .lang-menu summary::-webkit-details-marker { display: none; }
+  .lang-menu summary .flag { transition: scale 0.25s var(--ease-out-expo); }
+  .lang-menu summary:hover .flag, .lang-menu[open] summary .flag { scale: 1.12; }
+  .lang-menu > nav { position: absolute; right: -11px; top: 48px; padding: 0.5rem; border-radius: 1.15rem; background: #fff; box-shadow: 0 24px 60px -12px rgb(0 0 0 / 0.3), 0 0 0 1px rgb(0 0 0 / 0.05); }
+  /* The question whether to change the language: a bar that moves the page down. The heroes get as much shorter, so they still end at the edge of the screen. */
+  html:has(.lang-bar a) { --ask: 56px; }
+  .lang-bar { height: 0; overflow: clip; background: var(--color-ink); transition: height 0.45s var(--ease-out-expo); }
+  .lang-bar:has(a) { height: 56px; }
+  .lang-bar-row { display: flex; align-items: center; justify-content: flex-end; gap: 1rem; height: 56px; color: #f5f5f7; font-size: clamp(11px, calc((100vw - 138px) / (var(--chars) * 0.53)), 0.9375rem); font-weight: 500; white-space: nowrap; }
+  .lang-bar a, .lang-bar button { position: relative; display: flex; align-items: center; gap: 0.45rem; height: 38px; border-radius: 999px; letter-spacing: inherit; cursor: pointer; }
+  .lang-bar a::after, .lang-bar button::after { content: ""; position: absolute; inset: -5px -0.5rem; }
+  .lang-bar a { padding: 0 0.95rem 0 0.6rem; background: var(--color-blue); color: #fff; transition: background-color 0.2s; }
+  .lang-bar a:hover { background: #0077ed; }
+  .lang-bar button { transition: color 0.2s; }
+  .lang-bar button:hover { color: #fff; }
+  .lang-bar .lang-bar-close:not(:hover) { color: rgb(245 245 247 / 0.7); }
+  .lang-bar .lang-bar-close::after { inset: -5px -15px -5px -0.5rem; }
+  .hero-home, .hero-photo { transition: height 0.45s var(--ease-out-expo); }
+  .lang-list a { display: flex; align-items: center; gap: 0.7rem; min-height: 44px; padding: 0 1.5rem 0 0.7rem; border-radius: 0.75rem; font-size: 1.0625rem; font-weight: 500; letter-spacing: calc(-0.011em + var(--sf-text)); white-space: nowrap; }
+  .lang-list a:hover { background: var(--color-mist); }
+  .lang-list a[aria-current] { background: var(--color-mist); }
+  /* In the footer: a pill with the name, and a dark list that stays inside the footer. */
+  .lang-named { min-width: 0; }
+  .lang-named summary { display: flex; align-items: center; gap: 0.55rem; width: auto; margin: 0; padding: 0 0.95rem 0 0.8rem; border-radius: 999px; background: #1d1d1f; color: #f5f5f7; font-size: 0.9375rem; font-weight: 500; white-space: nowrap; transition: background-color 0.2s; }
+  .lang-named summary:hover, .lang-named[open] summary { background: #2c2c2e; }
+  @media (max-width: 379px) { .lang-named summary { gap: 0.35rem; padding: 0 0.6rem 0 0.55rem; font-size: 0.8125rem; } }
+  .lang-named summary > * { flex: none; }
+  .lang-named summary > span:not(.flag) { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .lang-named summary > svg:last-child { opacity: 0.6; transition: rotate 0.3s var(--ease-out-expo); }
+  .lang-named[open] summary > svg:last-child { rotate: 180deg; }
+  .lang-named > nav { z-index: 2; right: 0; top: 52px; background: #1d1d1f; box-shadow: 0 24px 60px -12px #000, 0 0 0 1px rgb(255 255 255 / 0.12); }
+  .lang-named .lang-list a { color: rgb(245 245 247 / 0.86); }
+  .lang-named .lang-list a:is(:hover, [aria-current]) { background: #2c2c2e; color: #f5f5f7; }
+  @media (min-width: 640px) { .lang-named .lang-list { display: grid; grid-template-columns: repeat(2, auto); gap: 0 0.25rem; } }
+
+  .site-footer { background: #000; color: rgb(245 245 247 / 0.62); }
+  .site-footer a:hover, .site-footer a[aria-current] { color: #f5f5f7; }
+  .site-footer-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 3rem 1.75rem; }
+  .site-footer-top > a { flex: none; color: #f5f5f7; font-size: clamp(1.1rem, 5.2vw, 1.3rem); }
+  @media (max-width: 359px) { .site-footer-top > a { font-size: 0 !important; } }
+  .site-footer-top > a img { width: 32px; height: 32px; }
+  .site-footer-lists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1rem; padding-block: 0.5rem 2.75rem; }
+  @media (max-width: 359px) { .site-footer-lists { grid-template-columns: minmax(0, 1fr) auto; } }
+  .site-footer-lists p { color: #f5f5f7; font-weight: 600; }
+  .site-footer-lists ul { display: grid; gap: 0.5rem; margin-top: 0.65rem; }
+  .site-footer-end { padding-bottom: 2.75rem; }
+  .site-footer-end p { border-top: 1px solid rgb(255 255 255 / 0.16); padding-top: 1.25rem; }
+  @media (min-width: 1024px) {
+    .site-footer-top { padding-block: 3.25rem 2.25rem; }
+    .site-footer-lists { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   }
-  body {
-    @apply bg-background text-foreground;
-    font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
-    letter-spacing: -0.011em;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    text-rendering: optimizeLegibility;
+  /* From here on the logo and nine languages fit side by side. */
+
+  .site-header { background: rgb(255 255 255 / 0.94); border-color: rgb(0 0 0 / 0.1); }
+  /* The name does not fit beside the button on the narrowest phones: the mark stands alone there. */
+  @media (max-width: 359px) { .site-header .wrap > a:first-child { font-size: 0 !important; } }
+
+  /* Hero: exactly one screen with the header. Three phones, cut by its lower edge, each on its own path:
+     x and y (in parts of the picture's width and height) and scale run from 0 to 1 with --a, set by hero-layers.tsx.
+     The renders bring their own angle, light and shadow, so they are only moved and scaled. A phone fills 70% of its picture. */
+  .hero-home { display: flex; flex-direction: column; height: calc(100svh - 55px - var(--ask, 0px)); min-height: 600px; overflow: clip; }
+  .hero-stage { --w: clamp(343px, 62svh, 709px); --h: calc(var(--w) * 1.7594); position: relative; flex: 1; margin-top: 1.5rem; pointer-events: none; }
+  .hero-layer { --a: 0; position: absolute; top: calc(var(--h) * -0.066); left: calc(50% - var(--w) / 2); width: var(--w); max-width: none; height: auto; will-change: transform;
+    transform: translate3d(calc(var(--w) * (var(--x0) + (var(--x1) - var(--x0)) * var(--a))), calc(var(--h) * (var(--y0) + (var(--y1) - var(--y0)) * var(--a))), 0) scale(calc(var(--s0) + (var(--s1) - var(--s0)) * var(--a))); }
+  .hero-center { --x0: 0; --x1: 0; --y0: 0; --y1: -0.1; --s0: 1; --s1: 1.05; }
+  .hero-left { --x0: -0.535; --x1: -0.8; --y0: 0.035; --y1: -0.16; --s0: 0.9; --s1: 0.98; }
+  .hero-right { --x0: 0.535; --x1: 0.8; --y0: 0.035; --y1: 0.02; --s0: 0.9; --s1: 0.94; }
+
+  /* Closing call to action. Wide screens: the words stand in the gap between the two phones, which fade as they come near.
+     Narrow screens: the words come first and one phone rises below them, out of the same kind of fade. */
+  .cta { position: relative; isolation: isolate; overflow: clip; padding-bottom: 0; }
+  .cta-view { --w: clamp(960px, 900px + 32vw, 1200px); position: relative; z-index: -1; height: min(clamp(440px, 100svh - 300px, 700px), 60px + var(--w) * 0.5625); margin-top: -60px; pointer-events: none; mask-image: linear-gradient(transparent 84px, rgb(0 0 0 / 0.5) 170px, #000 270px); }
+  .cta-view img { position: absolute; top: 60px; left: calc(50% - var(--w) * 0.206); width: var(--w); max-width: none; height: auto; }
+  @media (min-width: 1000px) {
+    .cta { display: grid; align-items: center; height: clamp(560px, 100svh - 55px, 900px); padding-block: 0; }
+    .cta-view { --w: clamp(1840px, 1240px + 41.7vw, 2040px); position: absolute; inset: 0; height: auto; margin: 0; mask-image: linear-gradient(90deg, #000 calc(50% - 390px), transparent calc(50% - 246px), transparent calc(50% + 246px), #000 calc(50% + 390px)); }
+    .cta-view img { top: 0; left: calc(50% - var(--w) * 0.5036); width: var(--w); }
   }
-  html {
-    scroll-behavior: smooth;
+
+  .link { color: var(--color-link); }
+  .link:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .dark .link { color: #4aa3ff; }
+  .stage { overflow: hidden; border-radius: clamp(20px, 2.6vw, 34px); background: var(--color-mist); }
+  .stage img { display: block; width: 100%; }
+  /* Sized so title, tagline and visual share one screen. */
+  .fit { height: clamp(380px, calc(100svh - 350px), 700px); }
+  .fit > img, .fit > svg { width: 100%; height: 100%; object-fit: cover; }
+
+  /* Walk: the plan is sized so the whole boundary and the label of point 6 fit the stage at any shape. */
+  .walk { position: relative; container-type: size; }
+  .walk-plan { --m: min(172cqw, 200cqh); position: absolute; left: calc(50% - var(--m) / 2); top: calc(44% - var(--m) * 0.3125); width: var(--m); height: calc(var(--m) * 0.625); }
+  /* The camera's rise: the solid terrain, stems under the pins and the altitude of each layer. It ends on the flat picture. */
+  .walk[data-phase="rising"] { background: linear-gradient(#fbfbfd, #e9ece6 70%); }
+  .walk[data-phase="rising"] > img, .walk[data-phase="rising"] .walk-plan > svg, .walk[data-phase="rising"] .walk-here { opacity: 0; }
+  .walk-relief, .walk-over, .walk-tags { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .walk-relief { transition: opacity 0.35s; }
+  .walk:not([data-phase="rising"]) .walk-relief { opacity: 0; }
+  .walk:not([data-phase="rising"]) :is(.walk-over, .walk-tags) { display: none; }
+  .walk .mark-pin { transition: scale 0.5s cubic-bezier(0.34, 1.4, 0.5, 1), opacity 0.2s, outline-width 0.4s ease-out; }
+  .walk .mark-pin[data-wait="true"] { opacity: 0; scale: 0.2; }
+  .walk-over line { transition: opacity 0.25s; }
+  .walk-over line[data-wait="true"] { opacity: 0; }
+  .walk-over line { stroke: #fff; stroke-width: 2.5px; stroke-linecap: round; }
+  .walk-over :is(polygon, polyline) { opacity: var(--seen, 0); }
+  .walk-tags span { position: absolute; top: 0; left: 0; width: 0; height: 0; }
+  .walk-tags i { position: absolute; translate: -50% -50%; padding: 0.2em 0.55em; border-radius: 0.5em; background: #fff; box-shadow: 0 4px 10px -2px rgb(30 38 20 / 0.35); color: var(--color-ink); font-size: clamp(0.6875rem, 1.1cqw, 0.8125rem); font-style: normal; font-weight: 600; line-height: 1.25; letter-spacing: 0; white-space: nowrap; opacity: 0; scale: 0.6; transition: opacity 0.25s ease-out, scale 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+  .walk-tags [data-on="true"] i { opacity: 1; scale: 1; }
+  @container (max-width: 640px) { .walk-tags span:not([data-third="true"]) { display: none; } }
+  .walk-point { transition: opacity 0.4s ease-out; }
+  .walk[data-phase="rising"] .walk-point { opacity: 0; }
+  .walk-plan svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .walk-moving { will-change: transform; }
+  .walk-fill { fill: var(--color-blue); fill-opacity: 0.17; transition: fill-opacity 0.6s ease-out; }
+  .walk:not([data-phase="done"]) .walk-fill { fill-opacity: 0.06; }
+  .walk-line { fill: none; stroke: var(--color-blue); stroke-width: clamp(4px, 0.62cqw, 7px); stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; filter: drop-shadow(0 10px 9px rgb(30 38 20 / 0.32)); }
+  /* The path is fixed to the ground: white dots ahead, blue where the walker has been. */
+  .walk-path { stroke: #fff; stroke-dasharray: 0.1 13; filter: none; transition: opacity 0.3s; }
+  .walk-steps { stroke: var(--color-blue); }
+  .walk-close { transition: opacity 0.35s ease-out; }
+  .walk:not([data-phase="done"]) .walk-close, .walk[data-phase="done"] :is(.walk-path, .walk-here) { opacity: 0; }
+  .mark-pin, .walk-here i { position: absolute; translate: -50% -50%; border-radius: 50%; background: var(--color-blue); border: clamp(2.5px, 0.4cqw, 4.5px) solid #fff; box-shadow: 0 8px 16px -2px rgb(30 38 20 / 0.38), 0 1px 3px rgb(30 38 20 / 0.2); }
+  .mark-pin { display: grid; place-items: center; width: clamp(25px, 3.5cqw, 41px); aspect-ratio: 1; color: #fff; font-size: clamp(0.75rem, 1.6cqw, 1.125rem); font-weight: 600; line-height: 1; letter-spacing: 0; }
+  .mark-pin { outline: 0 solid rgb(0 122 255 / 0.32); transition: outline-width 0.4s ease-out; }
+  .mark-pin[data-n="6"], .walk[data-phase="done"] .mark-pin[data-n="1"] { outline-width: clamp(5px, 0.8cqw, 9px); }
+  .mark-area { text-align: left; position: absolute; translate: -50% -50%; padding: 0.7em 1.05em 0.75em; border-radius: 1.25em; background: #fff; box-shadow: 0 26px 50px -16px rgb(30 38 20 / 0.5), 0 2px 8px rgb(30 38 20 / 0.14); font-size: clamp(0.8125rem, 1.5cqw, 1.0625rem); line-height: 1.35; letter-spacing: calc(-0.006em + var(--sf-text)); color: var(--color-soft); white-space: nowrap; transition: opacity 0.45s ease-out, scale 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
+  .mark-area b { display: block; margin-bottom: 0.12em; color: var(--color-ink); font-size: 2.5em; font-weight: 600; line-height: 1.1; letter-spacing: calc(-0.018em + var(--sf-title)); }
+  .walk:not([data-phase="done"]) .mark-area, .room[data-done="false"] .mark-area { opacity: 0; scale: 0.94; transition-duration: 0.01s; }
+  .walk-here { --s: clamp(18px, 2.4cqw, 28px); position: absolute; top: 0; left: 0; width: 0; height: 0; transform: translate3d(calc(var(--m) * var(--x)), calc(var(--m) * 0.625 * var(--y)), 0); will-change: transform; transition: opacity 0.3s; }
+  .walk-here i { width: var(--s); aspect-ratio: 1; }
+  .walk-here::before, .walk-here::after { content: ""; position: absolute; border-radius: 50%; }
+  .walk-here::before { inset: calc(var(--s) * -1.5); background: rgb(0 122 255 / 0.3); }
+  .walk-here::after { inset: calc(var(--s) * -2.6); background: conic-gradient(from calc(var(--turn) - 30deg), rgb(0 122 255 / 0.75) 60deg, transparent 0); mask: radial-gradient(closest-side, #000 20%, transparent 96%); }
+  .walk[data-phase="walking"] .walk-here::before { animation: walk-pulse 1.5s ease-out infinite; }
+  .walk-point { position: absolute; }
+  .walk-point dl { position: absolute; top: 38px; left: -55px; padding: 0.6rem 0.75rem 0.65rem; border-radius: 14px; background: #fff; box-shadow: 0 22px 44px -14px rgb(30 38 20 / 0.42), 0 2px 8px rgb(30 38 20 / 0.12); text-align: left; white-space: nowrap; font-size: 0.75rem; line-height: 1.45; letter-spacing: 0; color: var(--color-soft); }
+  .walk-point dl::before { content: ""; position: absolute; top: -5px; left: 49px; width: 12px; height: 12px; border-radius: 3px 0 0 0; background: #fff; rotate: 45deg; }
+  .walk-point dt { color: var(--color-ink); font-size: 0.875rem; font-weight: 600; line-height: 1.35; letter-spacing: calc(-0.009em + var(--sf-text)); }
+  .walk-point b { color: var(--color-ink); font-weight: 600; }
+  @container (max-width: 345px) {
+    .walk-point dl { left: -58px; padding-inline: 0.6rem; }
+    .walk-point dl::before { left: 52px; }
   }
-  h1, h2, h3, h4 {
-    letter-spacing: -0.025em;
+  @container (min-width: 880px) and (min-aspect-ratio: 2/1) {
+    .walk-plan { --m: min(172cqw, 224cqh); top: calc(50% - var(--m) * 0.3125); }
+    .walk-point dl { top: 0; left: auto; right: 42px; translate: 0 -50%; padding: 0.95rem 1.2rem 1rem; border-radius: 18px; font-size: 0.9375rem; letter-spacing: calc(-0.009em + var(--sf-text)); }
+    .walk-point dl::before { top: calc(50% - 6px); left: auto; right: -5px; border-radius: 0 3px 0 0; }
+    .walk-point dt { font-size: 1.0625rem; margin-bottom: 0.1rem; letter-spacing: calc(-0.011em + var(--sf-text)); }
   }
-  ::selection {
-    background-color: oklch(0.145 0.005 247);
-    color: white;
+
+  /* Room: the photo and everything on its floor share one box, sized to cover the stage and keep all four corners in view. */
+  /* Lawns from above: the picture covers the stage, centered on the lot, and the markings are locked to it. */
+  .lawn { position: relative; container-type: size; min-height: min(36vw, 430px); max-height: 60vw; }
+  .lawn-view { --m: max(100cqw, 233.24cqh); --h: calc(var(--m) * 0.42875); position: absolute; left: calc(50% - var(--m) / 2); top: clamp(100cqh - var(--h), 50cqh - var(--h) * 0.466, 0px); width: var(--m); height: var(--h); }
+  .lawn-view > img, .lawn-view > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .lawn-view polygon { fill: var(--c); fill-opacity: 0.36; transition: fill-opacity 0.5s ease-out; }
+  .lawn-view polygon[data-on="false"] { fill-opacity: 0; transition-duration: 0.01s; }
+  .lawn-view line { stroke: var(--c); stroke-width: clamp(2.5px, 0.42cqw, 4.5px); stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  .lawn-view .mark-pin { width: clamp(17px, 2.2cqw, 26px); border-width: clamp(1.5px, 0.24cqw, 2.5px); background: var(--c); font-size: clamp(0.5625rem, 1.1cqw, 0.8125rem); outline: 0; transition: opacity 0.15s ease-out, scale 0.4s cubic-bezier(0.34, 1.4, 0.5, 1); }
+  .lawn-view .mark-pin[data-on="false"] { opacity: 0; scale: 0.3; transition-duration: 0.01s; }
+  .lawn-size { position: absolute; translate: -50% -50%; padding: 0.4em 0.75em 0.45em; border-radius: 0.8em; background: #fff; box-shadow: 0 10px 22px -6px rgb(20 30 12 / 0.5), 0 1px 3px rgb(20 30 12 / 0.2); color: var(--color-soft); font-size: clamp(0.625rem, 1.1cqw, 0.8125rem); line-height: 1.3; letter-spacing: 0; white-space: nowrap; transition: opacity 0.2s ease-out, scale 0.45s var(--ease-out-expo); }
+  .lawn-size b { display: block; color: var(--color-ink); font-size: 1.32em; font-weight: 600; line-height: 1.2; letter-spacing: calc(-0.01em + var(--sf-text)); }
+  .lawn-size[data-on="false"], .lawn[data-done="false"] .mark-area { opacity: 0; scale: 0.9; transition-duration: 0.01s; }
+  @container (max-width: 480px) {
+    .lawn-view .mark-pin { width: 11px; font-size: 0; }
+    .lawn-view .mark-area { padding: 0.5em 0.85em 0.55em; border-radius: 1em; font-size: 0.6875rem; }
+    .lawn-view .mark-area b { font-size: 1.8em; }
+    .lawn-size { padding: 0.3em 0.55em 0.35em; }
   }
-  :focus-visible {
-    outline: 2px solid oklch(0.205 0.015 247);
-    outline-offset: 2px;
+
+  /* A hero with a picture behind it: one screen high, words at the top, a pill of facts at the bottom. */
+  .hero-photo { position: relative; isolation: isolate; container-type: size; height: calc(100svh - 55px - var(--ask, 0px)); min-height: 660px; overflow: hidden; background: #0b140c; color: #fff; }
+  .hero-photo > .wrap { padding-top: clamp(1.75rem, 6.2cqh, 5rem); }
+  .aerial { position: absolute; inset: 0; z-index: -1; }
+  .aerial-view { --m: max(101.2cqw, min(122cqh, 190cqw)); position: absolute; left: calc(50% - var(--m) * 0.505); bottom: 0; width: var(--m); height: calc(var(--m) * 1.0375); }
+  .aerial-view img { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; }
+  .aerial-view svg { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; }
+  .aerial::before { content: ""; position: absolute; inset: 0 0 auto; z-index: 1; height: 62%; background: linear-gradient(rgb(6 14 8 / 0.62), rgb(6 14 8 / 0.5) 45%, transparent); pointer-events: none; }
+  .aerial polygon { fill: #fff; fill-opacity: 0; transition: fill-opacity 0.6s ease-out; }
+  .aerial g[data-on="true"] polygon { fill-opacity: 0.24; }
+  .aerial g[data-on="false"] polygon { transition: none; }
+  .aerial polyline { fill: none; stroke: var(--color-blue); stroke-width: clamp(2px, 0.2cqw, 3.5px); stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .aerial .aerial-edge { stroke: rgb(255 255 255 / 0.95); stroke-width: clamp(4px, 0.4cqw, 7px); }
+  .aerial-dot { position: absolute; z-index: 3; width: clamp(8px, 0.86cqw, 15px); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; border: clamp(1.5px, 0.15cqw, 2.5px) solid #fff; background: var(--color-blue); box-shadow: 0 2px 6px rgb(8 20 8 / 0.45); transition: opacity 0.1s ease-out, scale 0.4s cubic-bezier(0.34, 1.5, 0.5, 1); }
+  .aerial-dot[data-on="false"] { opacity: 0; scale: 0.2; transition-duration: 0.01s; }
+  .aerial-pill { position: absolute; bottom: clamp(12px, 2.6cqh, 28px); left: 50%; z-index: 4; display: flex; translate: -50% 0; padding: 0.95rem 0.6rem 1rem; border-radius: 999px; background: #fff; box-shadow: 0 24px 60px -12px rgb(0 0 0 / 0.55), 0 2px 8px rgb(0 0 0 / 0.2); color: var(--color-ink); text-align: center; white-space: nowrap; }
+  .aerial-pill > div { min-width: 8.4rem; padding-inline: 1.5rem; }
+  .aerial-pill > div + div { border-left: 1px solid rgb(0 0 0 / 0.1); }
+  .aerial-pill dt { color: var(--color-soft); font-size: 0.8125rem; font-weight: 500; line-height: 1.3; letter-spacing: calc(-0.004em + var(--sf-text)); }
+  .aerial-pill dd { font-size: 1.5rem; font-weight: var(--semi, 620); line-height: 1.2; letter-spacing: calc(-0.026em + var(--sf-text)); }
+  .aerial-pill small { font-size: 0.66em; font-weight: var(--medium, 550); letter-spacing: calc(-0.01em + var(--sf-text)); }
+  /* A roof: every face in a color of its own, up to the white line it shares with the next one. */
+  .roof-hero .roof-face polygon { fill: var(--c); }
+  .roof-hero .roof-face[data-on="true"] polygon { fill-opacity: 0.4; }
+  .roof-hero .roof-side { stroke: var(--c); stroke-width: clamp(5px, 0.6cqw, 10px); stroke-linecap: butt; stroke-linejoin: miter; }
+  .roof-hero .roof-line { stroke: #fff; stroke-width: clamp(1.25px, 0.12cqw, 2.25px); }
+  .roof-hero .aerial-dot { width: clamp(5px, 0.52cqw, 9px); border: 0; background: #fff; }
+  .roof-length { position: absolute; z-index: 3; translate: -50% -50%; padding: 0.22em 0.6em 0.26em; border-radius: 0.5em; background: #fff; box-shadow: 0 3px 10px -2px rgb(10 16 30 / 0.5); color: var(--color-ink); font-size: clamp(9.5px, 0.8cqw, 14px); font-weight: 600; line-height: 1.25; letter-spacing: calc(-0.004em + var(--sf-text)); white-space: nowrap; transition: opacity 0.2s ease-out, scale 0.45s var(--ease-out-expo); }
+  .roof-length[data-on="false"] { opacity: 0; scale: 0.7; transition-duration: 0.01s; }
+  @media (min-aspect-ratio: 1/1) { .aerial-view { --m: max(101.2cqw, 97cqh); bottom: clamp(var(--m) * -0.0325, 110px - var(--m) * 0.1175, 0px); } .aerial-view img { height: 66.265%; } }
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .aerial:not([data-seen]) :is(svg, .aerial-dot, .aerial-pill, .roof-length) { opacity: 0; }
+    .aerial[data-seen]:not([data-play]) .aerial-pill { opacity: 0; }
+    .aerial[data-play] img { animation: aerial-settle 2.2s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+    .aerial[data-play] .aerial-pill { animation: aerial-pill 0.9s 0.7s var(--ease-out-expo) both; }
   }
+  @media (max-width: 639px) { .hero-photo { min-height: 700px; } }
+  @container (min-width: 1000px) and (max-height: 740px) {
+    .hero-photo > .wrap { padding-top: 1.5rem; }
+    .hero-photo > .wrap > .title-xl { font-size: 3.5rem; }
+    .hero-photo > .wrap > .tagline { margin-top: 0.6rem !important; font-size: 1.5rem; }
+    .hero-photo > .wrap > .tagline + div { margin-top: 1.1rem !important; }
+  }
+  @keyframes aerial-settle { from { transform: scale(1.07); } }
+  @keyframes aerial-pill { from { opacity: 0; transform: translateY(40px); } }
+  @container (max-width: 640px) {
+    .aerial-view { --m: max(196cqw, 80cqh); left: calc(50% - var(--m) * 0.50375); }
+    .aerial-view img { mask-image: linear-gradient(transparent, #000 14%); }
+    .aerial-pill { width: calc(100% - 24px); justify-content: space-between; padding: 0.6rem 0.25rem 0.65rem; }
+    .aerial-pill > div { flex: 1 1 auto; min-width: 0; padding-inline: 0.5rem; }
+    .roof-length[data-minor="true"] { display: none; }
+    .aerial-pill dt { font-size: 0.6875rem; }
+    .aerial-pill dd { font-size: 1.0625rem; }
+  }
+
+  /* Land from above: the near photo sits at its final size and is scaled down for the start; markings never scale. */
+  .land { position: relative; container-type: size; min-height: min(38vw, 470px); background: #4d6638; --m: max(101.5cqw, 233.24cqh, min(345cqh, 318cqw)); --h: calc(var(--m) * 0.42875); }
+  .land > .land-near, .land-marks { position: absolute; left: calc(50% - var(--m) * 0.50594); top: calc(50% - var(--h) * 0.5); width: var(--m); max-width: none; height: var(--h); transform-origin: 50.594% 50%; }
+  .land > .land-wide { position: absolute; left: 50%; top: 50%; max-width: none; height: auto; translate: -50.198% -50%; transform-origin: 50.198% 50%; }
+  .land > .land-clouds { position: absolute; left: -12%; top: -12%; width: 124%; max-width: none; height: 124%; object-fit: cover; }
+  .land:not([data-play]) > :is(.land-wide, .land-clouds) { display: none; }
+  .land[data-play] > :is(.land-near, .land-wide, .land-clouds) { will-change: transform, opacity; }
+  .land-marks > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .land-fill { fill: #fff; fill-opacity: 0.32; }
+  .land-marks polyline { fill: none; stroke: var(--color-blue); stroke-width: clamp(3px, 0.5cqw, 5.5px); stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .land-marks .land-edge { stroke: rgb(255 255 255 / 0.9); stroke-width: clamp(5.5px, 0.86cqw, 9.5px); }
+  .land-marks .mark-pin { width: clamp(22px, 2.9cqw, 34px); font-size: clamp(0.6875rem, 1.35cqw, 1rem); transition: opacity 0.12s ease-out, scale 0.5s cubic-bezier(0.34, 1.5, 0.5, 1); }
+  .land-marks .mark-pin[data-on="false"] { opacity: 0; scale: 2.1; transition-duration: 0.01s; }
+  .land-marks .mark-pin::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #fff; opacity: 0; }
+  .land[data-play="true"] .mark-pin[data-on="true"]::after { animation: land-ripple 0.9s 0.12s ease-out both; }
+  @keyframes land-ripple { from { opacity: 0.9; transform: scale(1); } to { opacity: 0; transform: scale(3.1); } }
+  .land-marks .mark-length { font-size: clamp(0.625rem, 1.2cqw, 0.875rem); }
+  .land-marks .mark-area { transition: opacity 0.25s ease-out, scale 0.5s var(--ease-out-expo); }
+  .land-marks .mark-area[data-on="false"] { opacity: 0; scale: 0.9; transition-duration: 0.01s; }
+  .land-marks .mark-area small { font-size: 0.5em; letter-spacing: calc(-0.01em + var(--sf-text)); }
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .land[data-eager="true"][data-done="true"]:not([data-play], [data-seen]) > * { opacity: 0; }
+  }
+  @container (max-width: 480px) {
+    .land-marks .mark-pin { width: 17px; border-width: 2px; font-size: 0.5625rem; }
+    .land-marks .mark-length { padding: 0.2em 0.45em; font-size: 0.5625rem; }
+    .land-marks .mark-area { padding: 0.5em 0.8em 0.55em; border-radius: 1em; font-size: 0.6875rem; }
+    .land-marks .mark-area b { font-size: 1.8em; }
+  }
+  .room { position: relative; container-type: size; min-height: min(40vw, 480px); max-height: 57vw; }
+  .room-view { --m: max(100cqw, 160.7cqh); position: absolute; left: calc(50% - var(--m) / 2); top: calc((100cqh - var(--m) * 0.6224) * 0.7); width: var(--m); height: calc(var(--m) * 0.6224); transform-origin: 50% 62%; will-change: scale; }
+  .room-view > img, .room-view > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .room-dots { fill: none; stroke: #fff; stroke-linecap: round; }
+  .room-dots path { stroke-width: var(--size); }
+  .room-fill { fill: var(--color-blue); fill-opacity: 0.34; transition: fill-opacity 0.6s ease-out; }
+  .room[data-done="false"] .room-fill { fill-opacity: 0; }
+  .room-wall { stroke: var(--color-blue); stroke-width: clamp(3px, 0.55cqw, 6px); stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  .room-ring { transition: opacity 0.3s; filter: drop-shadow(0 2px 3px rgb(50 34 16 / 0.35)); }
+  .room-ring circle { fill: rgb(255 255 255 / 0.16); stroke: #fff; stroke-width: clamp(2px, 0.32cqw, 3.5px); vector-effect: non-scaling-stroke; }
+  .room-ring .room-ring-dot { fill: #fff; stroke: none; }
+  .room[data-done="true"] .room-ring { opacity: 0; }
+  .room-pin, .mark-length { transition: opacity 0.18s ease-out, scale 0.42s cubic-bezier(0.16, 1, 0.3, 1); }
+  .room-pin[data-on="false"], .mark-length[data-on="false"] { opacity: 0; scale: 0.5; transition-duration: 0.01s; }
+  .mark-length { position: absolute; translate: -50% -50%; padding: 0.3em 0.62em; border-radius: 0.55em; background: #fff; box-shadow: 0 8px 18px -4px rgb(50 34 16 / 0.4), 0 1px 3px rgb(50 34 16 / 0.18); color: var(--color-ink); font-size: clamp(0.6875rem, 1.45cqw, 1.0625rem); font-weight: 600; line-height: 1.25; letter-spacing: calc(-0.008em + var(--sf-text)); white-space: nowrap; }
+  @container (max-width: 480px) {
+    .room-view .mark-area { padding: 0.55em 0.85em 0.6em; border-radius: 1em; font-size: 0.6875rem; }
+    .room-view .mark-area b { font-size: 1.9em; }
+    .room[data-tight="true"] .mark-area span { display: none; }
+    .room[data-tight="true"] .mark-area { padding-block: 0.4em; }
+    .mark-length[data-minor="true"] { display: none; }
+    .room-view .mark-pin { width: 23px; }
+    .room-dots path { stroke-width: calc(var(--size) * 1.7); }
+  }
+
+  /* The finished drawing. Units are centimeters on the plan; it has a light and a dark version. */
+  .plan { --paper: #fff; --line: #007aff; --quiet: rgb(0 122 255 / 0.32); --fill: rgb(0 122 255 / 0.1); --thin: #8e8e93; --sub: var(--color-soft); --grid: rgb(0 0 0 / 0.09); --word: var(--color-ink); position: relative; height: clamp(440px, calc(100svh - 300px), 780px); }
+  .dark .plan { --paper: #000; --line: #2997ff; --quiet: rgb(41 151 255 / 0.42); --fill: rgb(41 151 255 / 0.17); --thin: #86868b; --sub: #a1a1a6; --grid: rgb(255 255 255 / 0.13); --word: #f5f5f7; }
+  .plan > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .plan-grid { mask-image: radial-gradient(closest-side, #000 20%, transparent); inset: -12% -8% !important; width: 116% !important; height: 124% !important; }
+  .plan-grid path { fill: none; stroke: var(--grid); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+  .plan-floor { fill: var(--fill); }
+  .plan-wall { fill: var(--fill); stroke: var(--quiet); stroke-width: 1.5px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .plan-edge, .plan-lit { stroke: var(--quiet); stroke-width: 7; stroke-linecap: round; }
+  .plan-lit { stroke: var(--line); }
+  .plan-dimension { fill: none; stroke: var(--thin); stroke-width: 1.25px; vector-effect: non-scaling-stroke; }
+  .plan text { fill: var(--word); font-weight: 600; }
+  .plan-length { font-size: 23px; letter-spacing: calc(-0.01em + var(--sf-title)); stroke: var(--paper); stroke-width: 14; stroke-linejoin: round; paint-order: stroke; transition: opacity 0.25s ease-out; }
+  .plan-length[data-on="false"] { opacity: 0; transition-duration: 0.01s; }
+  .plan-pin circle { r: 15px; fill: var(--line); stroke: var(--paper); stroke-width: 4; }
+  .plan-pin text { fill: #fff !important; font-size: 15px; }
+  .plan-total { transition: opacity 0.4s ease-out; }
+  .plan[data-total="false"] .plan-total { opacity: 0; transition-duration: 0.01s; }
+  .plan-area { font-size: 98px; letter-spacing: calc(-0.03em + var(--sf-title)); }
+  .plan .plan-around { fill: var(--sub); font-size: 25px; font-weight: 500; letter-spacing: calc(-0.01em + var(--sf-title)); }
+  .plan-label { font-size: 28px; font-weight: 500; letter-spacing: calc(-0.008em + var(--sf-title)); }
+
+  .btn { display: inline-flex; align-items: center; min-height: 32px; padding: 0 0.95rem; border-radius: 999px; background: var(--color-blue); color: #fff; font-size: 0.875rem; font-weight: 500; line-height: 1; letter-spacing: calc(-0.005em + var(--sf-text)); white-space: nowrap; transition: background 0.2s; }
+  .btn:hover { background: #0062c4; }
+  .btn-store { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; width: 100%; max-width: 17.5rem; height: 52px; padding: 0 1.4rem; border-radius: 999px; background: var(--color-ink); color: #fff; font-size: 1.0625rem; font-weight: 500; line-height: 1; letter-spacing: calc(-0.011em + var(--sf-text)); white-space: nowrap; transition: background 0.2s; }
+  .btn-store { position: relative; isolation: isolate; overflow: hidden; -webkit-tap-highlight-color: transparent; }
+  .btn-store svg { flex: none; }
+  .btn-store:hover { background: #3a3a3c; }
+  .dark .btn-store { background: #f5f5f7; color: #000; }
+  .dark .btn-store:hover { background: #fff; }
+  /* Android's green, the Play icon in a round holder, and corners that tighten under the finger, as on Android itself. */
+  .btn-android, .dark .btn-android { background: #3ddc84; color: #06210f; transition: background 0.2s, border-radius 0.35s var(--ease-out-expo); }
+  .btn-android:hover, .dark .btn-android:hover { background: #4be491; }
+  .btn-android:active { border-radius: 16px; }
+  .btn-android > span { display: grid; place-items: center; flex: none; width: 32px; height: 32px; margin-left: -0.45rem; padding-left: 2px; border-radius: 50%; background: #fff; }
+  .btn-android svg { width: 16px; height: 16px; }
+  /* A band of light crosses the button behind its words, once each time the pointer arrives. It only moves on the way in, so leaving never plays it backwards. */
+  .btn-store { --light: rgb(255 255 255 / 0.34); }
+  .dark .btn-store { --light: rgb(0 0 0 / 0.13); }
+  .btn-android, .dark .btn-android { --light: rgb(255 255 255 / 0.62); }
+  .btn-store::after { content: ""; position: absolute; z-index: -1; inset: 0 auto 0 0; width: 55%; background: linear-gradient(90deg, transparent, var(--light), transparent); transform: translateX(-130%) skewX(-20deg); pointer-events: none; }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .btn-store:hover::after { transform: translateX(315%) skewX(-20deg); transition: transform 0.85s cubic-bezier(0.3, 0.1, 0.2, 1); }
+  }
+
+
+  .shelf { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-inline: max(clamp(1.25rem, 4vw, 2.5rem), calc((100vw - 1240px) / 2 + 2.5rem)); scroll-padding-inline: max(clamp(1.25rem, 4vw, 2.5rem), calc((100vw - 1240px) / 2 + 2.5rem)); }
+  .shelf::-webkit-scrollbar { display: none; }
+  .shelf > li { flex: none; width: min(78vw, 400px); scroll-snap-align: start; }
+  .shelf-card { display: flex; flex-direction: column; height: clamp(420px, calc(100svh - 400px), 540px); overflow: hidden; border-radius: 28px; background: #fff; }
+  .shelf-card > div { padding: 26px 28px 22px; }
+  .shelf-card > span { flex: 1; min-height: 0; overflow: hidden; }
+  .shelf-card, .shelf-card img { -webkit-user-drag: none; }
+  .shelf-card img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--ease-out-expo); }
+  .shelf-card:hover img { transform: scale(1.03); }
+  /* Scroll bar (scroll-pill.tsx): a floating pill, no track. Touch screens keep their own, and so does a page without scripts. */
+  .scroll-pill { display: none; }
+  @media (scripting: enabled) and (hover: hover) and (pointer: fine) and (forced-colors: none) {
+    html { scrollbar-width: none; }
+    html::-webkit-scrollbar { display: none; }
+    .scroll-pill:not([hidden]) { display: block; position: fixed; inset: 0 0 0 auto; z-index: 90; width: 20px; touch-action: none; }
+    .scroll-pill i { position: absolute; top: 0; right: 7px; width: 6px; border-radius: 99px; background: #8a8a90; box-shadow: 0 0 0 0.5px rgb(255 255 255 / 0.3); opacity: 0.55; transition: width 0.2s var(--ease-out-expo), right 0.2s var(--ease-out-expo), opacity 0.3s; will-change: transform; }
+    .scroll-pill[data-on] i { opacity: 0.85; }
+    .scroll-pill:hover i, .scroll-pill[data-drag] i { right: 6px; width: 9px; opacity: 1; }
+  }
+  /* Pinned cards (pinned-shelf.tsx): the section stays on screen while the page scrolls by as far as the cards have to travel,
+     plus a short rest at both ends. Short screens, reduced motion and no scripts keep the plain sideways row. */
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 600px) {
+    .pin { --pad: max(clamp(1.25rem, 4vw, 2.5rem), calc((100vw - 1240px) / 2 + 2.5rem)); --travel: calc(var(--n) * min(78vw, 400px) + (var(--n) - 1) * 20px + 2 * var(--pad) - 100vw); --rest: 9svh; height: calc(100svh + var(--travel) + 2.5 * var(--rest)); background: var(--color-mist); }
+    .pin-view { position: sticky; top: 0; height: 100svh; }
+    .pin-view > .section { display: flex; flex-direction: column; justify-content: center; height: 100%; padding-block: 71px 16px; }
+    .pin .shelf { scroll-snap-type: none; overscroll-behavior-x: contain; }
+    .pin .shelf-card { height: clamp(240px, calc(100svh - 395px), 540px); }
+  }
+  .round-btn { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; background: #e8e8ed; color: var(--color-ink); transition: background 0.2s; }
+  .round-btn:hover { background: #dcdce1; }
+
+  /* The PDF report: two A4 sheets. They start as a pile lying flat, then stand up and slide apart. */
+  .report { --w: min(calc((100% - 28px) / 2), calc((100svh - 250px) * 0.7066), 540px); display: flex; justify-content: center; gap: 28px; perspective: 1900px; perspective-origin: 50% 40%; }
+  .sheet { display: block; flex: none; width: var(--w); height: auto; aspect-ratio: 595 / 842; border-radius: 3px; box-shadow: 0 6px 16px -6px rgb(0 0 0 / 0.4); transform-origin: 50% 60%; transition: transform 1.5s cubic-bezier(0.22, 0.8, 0.2, 1), box-shadow 1.5s ease-out; }
+  .sheet:first-child { z-index: 1; }
+  .sheet:last-child { transition-delay: 0.12s; }
+  .report[data-open="false"] .sheet { box-shadow: 0 24px 60px -6px rgb(0 0 0 / 0.6); transition: none; }
+  .report[data-open="false"] .sheet:first-child { transform: translateX(calc(50% + 14px)) translateY(4%) rotateX(56deg) rotateZ(-16deg) scale(0.86); }
+  .report[data-open="false"] .sheet:last-child { transform: translateX(calc(-50% - 14px)) translateY(5%) rotateX(56deg) rotateZ(-11deg) scale(0.86); }
+  .sheet-length { font-size: 10.5px; font-weight: 600; text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: #fbfbfb; stroke-width: 3.5px; stroke-linejoin: round; }
+  .sheet-line { font-size: 8.8px; font-weight: 600; text-anchor: middle; dominant-baseline: central; fill: #1d1d1f; }
+  .sheet-number { fill: #fff; font-size: 9.5px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+  .sheet-number-small { font-size: 6.8px; }
+  /* On phones the fuller page lies on top of the other one, at the full width of the screen. */
+  @media (max-width: 639px) {
+    .report { --w: 100%; display: grid; grid-template-columns: 100%; margin-inline: -6px; }
+    .report .sheet { grid-area: 1 / 1; }
+    .report[data-front="last"] .sheet:first-child { z-index: 0; }
+    .report[data-front="last"] .sheet:last-child { z-index: 1; margin-top: 22.5%; box-shadow: 0 -4px 18px -6px rgb(0 0 0 / 0.3); }
+    .report[data-front="first"] .sheet:last-child { margin-top: 24px; scale: 0.94; transform-origin: 50% 100%; filter: brightness(0.72); }
+    .report[data-open="false"] .sheet:first-child { transform: rotateX(50deg) scale(0.86); }
+    .report[data-open="false"] .sheet:last-child { transform: translateY(6%) rotateX(50deg) scale(0.86); }
+  }
+
+  /* Free and Pro. The same pond heads both cards, traced with each plan's points. */
+  .plans { display: grid; gap: 20px; align-items: stretch; }
+  .plan-card { display: flex; flex-direction: column; padding: clamp(1.75rem, 3vw, 2.5rem); border-radius: clamp(24px, 2.6vw, 34px); background: #fff; --mark: var(--color-blue); --tint: rgb(0 122 255 / 0.1); --why: var(--color-soft); --water: #cfe5f3; }
+  .plan-pro { background: #000; color: #f5f5f7; --mark: #2997ff; --tint: rgb(41 151 255 / 0.2); --why: #a1a1a6; --water: #12344c; }
+  .plan-card h3 { font-size: clamp(2.25rem, 3.6vw, 3rem); font-weight: 600; line-height: 1.08; letter-spacing: calc(-0.022em + var(--sf-title)); }
+  .plan-line { margin-top: 0.45rem; color: var(--why); font-size: clamp(1.0625rem, 1.5vw, 1.25rem); font-weight: 500; line-height: 1.35; letter-spacing: calc(-0.012em + var(--sf-text)); }
+  .plan-pond { display: block; width: 100%; height: clamp(150px, 14vw, 186px); margin-block: 1.6rem 1.9rem; }
+  .pond-water { fill: var(--water); }
+  .pond-line { fill: var(--tint); stroke: var(--mark); stroke-width: 2.6; stroke-linejoin: round; }
+  .pond-point { fill: var(--mark); stroke: #fff; }
+  .plan-features { display: grid; gap: 1.6rem 2.25rem; }
+  .plan-features li { display: flex; gap: 0.95rem; }
+  .plan-features li > span { display: grid; flex: none; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: var(--tint); color: var(--mark); }
+  .plan-features h4 { font-size: 1.125rem; font-weight: 600; line-height: 1.3; letter-spacing: calc(-0.014em + var(--sf-text)); }
+  .plan-features p { margin-top: 0.15rem; color: var(--why); font-size: 1rem; line-height: 1.42; letter-spacing: calc(-0.009em + var(--sf-text)); text-wrap: pretty; }
+  @media (min-width: 640px) { .plan-pro .plan-features { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1000px) { .plans { grid-template-columns: 1fr 1.9fr; } }
+
+  .facts { width: 100%; border-collapse: collapse; }
+  .facts th, .facts td { padding: 0.95rem 0; border-top: 1px solid var(--color-line); text-align: left; font-weight: 400; }
+  .facts td { text-align: right; font-weight: 600; }
+  .facts thead th { border-top: 0; color: var(--color-soft); font-size: 0.95rem; }
+  .facts thead th:last-child { text-align: right; }
+
+  .faq details { border-top: 1px solid var(--color-line); }
+  .faq details:last-child { border-bottom: 1px solid var(--color-line); }
+  .faq summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.4rem 0; font-size: clamp(1.1rem, 1.7vw, 1.3rem); font-weight: 600; line-height: 1.35; letter-spacing: calc(-0.012em + var(--sf-text)); list-style: none; cursor: pointer; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary svg { flex: none; color: var(--color-soft); transition: transform 0.35s var(--ease-out-expo); }
+  .faq details[open] summary svg { transform: rotate(180deg); }
+  .faq details p { padding: 0 3rem 1.6rem 0; color: var(--color-soft); max-width: 46rem; }
+
+  .legal h2 { font-size: 1.5rem; font-weight: 600; line-height: 1.25; letter-spacing: calc(-0.013em + var(--sf-text)); margin-top: 3rem; }
+  .legal h3 { font-weight: 600; margin-top: 1.6rem; }
+  .legal p, .legal ul { margin-top: 0.8rem; color: #424245; }
+  .legal ul { list-style: disc; padding-left: 1.2rem; }
+  .legal li + li { margin-top: 0.45rem; }
+  .legal strong { color: var(--color-ink); font-weight: 600; }
+  .legal a { color: var(--color-link); text-decoration: underline; text-underline-offset: 3px; }
+
+  /* Map tools */
+  .file-picker { position: relative; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .file-picker:focus-within { outline: 3px solid #4aa3ff; outline-offset: 3px; border-radius: 999px; }
+  .btn-tool { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 1.5rem; border-radius: 999px; background: var(--color-blue); color: #fff; font-size: 1.0625rem; font-weight: 500; line-height: 1.1; letter-spacing: calc(-0.011em + var(--sf-text)); white-space: nowrap; transition: background-color 0.2s, opacity 0.2s; }
+  .btn-tool:hover { background: #0062c4; }
+  .btn-tool:disabled { opacity: 0.32; pointer-events: none; }
+  .btn-wide { width: 100%; min-height: 52px; }
+  .btn-quiet { background: #e8e8ed; color: var(--color-ink); }
+  .btn-quiet:hover { background: #dcdce1; }
+  .geo-note { margin-top: 1rem; color: var(--color-soft); font-size: 0.9375rem; letter-spacing: calc(-0.006em + var(--sf-text)); }
+  .geo-problem:not(:empty) { margin-top: 1rem; color: #c9150c; font-weight: 500; line-height: 1.4; text-wrap: balance; }
+  .geo > .stage { position: relative; min-height: min(38vw, 470px); outline: 3px solid transparent; outline-offset: 4px; transition: outline-color 0.2s; }
+  .geo[data-over="true"] > .stage { outline-color: var(--color-blue); }
+  .land-still { position: absolute; inset: 0; }
+  .geo-start .mark-area { display: none; }
+  .geo-pill { position: absolute; left: 50%; bottom: 50%; z-index: 4; display: flex; align-items: center; gap: 1.1rem; translate: -50% 50%; padding: 0.5rem 1.6rem 0.5rem 0.5rem; border-radius: 999px; background: #fff; box-shadow: 0 24px 60px -12px rgb(0 0 0 / 0.5), 0 2px 8px rgb(0 0 0 / 0.18); color: var(--color-soft); font-size: 1.0625rem; letter-spacing: calc(-0.011em + var(--sf-text)); white-space: nowrap; }
+  .geo-pill { width: max-content; }
+  .geo-pill p { white-space: nowrap; }
+  /* Nothing can be dropped with a finger. */
+  @media (hover: none) { .geo-pill { padding: 0.5rem; } .geo-pill p { display: none; } }
+
+  .geo-view { --panel: 332px; height: clamp(440px, calc(100svh - 330px), 760px); text-align: left; background: #e9ede3; }
+  .geo-map { position: absolute; inset: 0; overflow: hidden; background: #e9ede3; isolation: isolate; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+  .geo-map:focus-visible { outline-offset: -4px; border-radius: inherit; }
+  .geo-map[data-drag="true"] { cursor: grabbing; }
+  .geo-map[data-still="true"] { cursor: default; touch-action: auto; pointer-events: none; }
+  .geo-map > canvas { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; }
+  .geo-map > [data-tiles] { position: absolute; inset: 0; filter: saturate(0.62) contrast(0.93) brightness(1.04); }
+  .geo-map > [data-tiles] img { position: absolute; left: 0; top: 0; width: 256px; max-width: none; height: 256px; transform-origin: 0 0; opacity: 0; transition: opacity 0.25s; pointer-events: none; }
+  .geo-map > [data-tiles] img[data-on] { opacity: 1; }
+  .geo-controls { position: absolute; right: 14px; top: 14px; z-index: 3; display: grid; justify-items: end; gap: 1px; }
+  .geo-controls button { display: grid; place-items: center; width: 44px; height: 44px; background: rgb(255 255 255 / 0.94); color: var(--color-ink); transition: background-color 0.2s; }
+  .geo-controls button:hover { background: #fff; color: var(--color-blue); }
+  .geo-controls button:first-child { border-radius: 13px 13px 0 0; }
+  .geo-controls button:nth-child(3) { border-radius: 0 0 13px 13px; }
+  .geo-controls .geo-switch { width: auto; min-width: 44px; margin-top: 10px; padding: 0 0.9rem; border-radius: 13px; font-size: 0.9375rem; font-weight: 500; color: var(--color-soft); }
+  .geo-controls .geo-switch[aria-pressed="true"] { color: var(--color-blue); }
+  .geo-source { position: absolute; right: 0; bottom: 0; z-index: 3; padding: 0.2rem 0.6rem 0.25rem; border-radius: 10px 0 0 0; background: rgb(255 255 255 / 0.86); color: #424245; font-size: 0.75rem; line-height: 1.4; letter-spacing: 0; }
+  .geo-source a:hover { text-decoration: underline; }
+  .geo-panel { position: absolute; left: 14px; top: 14px; bottom: 14px; z-index: 3; display: flex; flex-direction: column; width: var(--panel); border-radius: 22px; background: #fff; box-shadow: 0 20px 50px -16px rgb(20 30 12 / 0.4), 0 1px 4px rgb(20 30 12 / 0.12); overflow: hidden; }
+  .geo-head { padding: 1.15rem 1.25rem 1rem; }
+  .geo-head h2 { overflow: hidden; font-size: 1.1875rem; font-weight: 600; line-height: 1.3; letter-spacing: calc(-0.014em + var(--sf-text)); text-overflow: ellipsis; white-space: nowrap; }
+  .geo-head dl { display: flex; gap: 1.5rem; margin-top: 0.7rem; }
+  .geo-head dt, .geo-details dt { color: var(--color-soft); font-size: 0.8125rem; line-height: 1.35; letter-spacing: calc(-0.003em + var(--sf-text)); }
+  .geo-head dd { font-size: 1.1875rem; font-weight: 600; line-height: 1.3; letter-spacing: calc(-0.016em + var(--sf-text)); white-space: nowrap; }
+  .geo-list { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0.4rem 0.5rem; border-block: 1px solid #e8e8ed; }
+  .geo-list button { display: flex; align-items: center; gap: 0.7rem; width: 100%; min-height: 44px; padding: 0.35rem 0.75rem; border-radius: 12px; text-align: left; font-size: 0.9375rem; line-height: 1.3; letter-spacing: calc(-0.006em + var(--sf-text)); }
+  .geo-list button:hover, .geo-list button[aria-expanded="true"] { background: var(--color-mist); }
+  .geo-list i { flex: none; width: 12px; height: 12px; border-radius: 4px; }
+  .geo-list i[data-kind="line"] { height: 4px; border-radius: 2px; }
+  .geo-list i[data-kind="point"] { border-radius: 50%; }
+  .geo-list span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .geo-list b { flex: none; font-weight: 600; white-space: nowrap; }
+  .geo-details { padding: 0.35rem 0.75rem 0.8rem 2.7rem; }
+  .geo-details dl > div { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 0.2rem 0; }
+  .geo-details dd { font-size: 0.875rem; font-weight: 500; text-align: right; }
+  .geo-details p { margin-top: 0.45rem; color: var(--color-soft); font-size: 0.8125rem; line-height: 1.45; overflow-wrap: anywhere; }
+  .geo-more { padding: 0.6rem 0.75rem; color: var(--color-soft); font-size: 0.875rem; }
+  .geo-foot { display: grid; justify-items: center; gap: 0.15rem; padding: 0.9rem 1rem 0.6rem; }
+  .geo-foot .btn-tool { width: 100%; min-height: 46px; }
+  .geo-foot .link, .geo-file .link, .tool-links .link { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.9375rem; font-weight: 500; }
+
+  .tool-box { padding: 1.5rem; border-radius: 28px; background: #fff; color: var(--color-ink); text-align: left; box-shadow: 0 24px 70px -24px rgb(0 0 0 / 0.18), 0 0 0 1px rgb(0 0 0 / 0.05); }
+  @media (min-width: 640px) { .tool-box { padding: 2.25rem; } }
+  .geo-drop { position: relative; height: 250px; border-radius: 20px; overflow: hidden; background: var(--color-mist); box-shadow: inset 0 0 0 1.5px #d2d2d7; transition: box-shadow 0.2s; }
+  .geo-drop[data-open="true"] { box-shadow: none; }
+  .geo-drop[data-over="true"] { box-shadow: inset 0 0 0 3px var(--color-blue); }
+  .geo-drop > .geo-pill { box-shadow: 0 14px 34px -14px rgb(0 0 0 / 0.3), 0 1px 4px rgb(0 0 0 / 0.08); }
+  .geo-file { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; margin-top: 0.9rem; }
+  .geo-file > p { min-width: 0; line-height: 1.35; }
+  .geo-file b { display: block; overflow: hidden; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+  .geo-file span { display: inline-block; margin-right: 1rem; color: var(--color-soft); font-size: 0.9375rem; white-space: nowrap; }
+  .geo-file .link { flex: none; }
+  .format-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; }
+  .format-grid button, .segments button { min-height: 48px; border-radius: 12px; background: var(--color-mist); font-size: 1rem; font-weight: 500; letter-spacing: calc(-0.01em + var(--sf-text)); transition: background-color 0.2s, box-shadow 0.2s; }
+  .format-grid button:hover { background: #ebebef; }
+  .format-grid button[aria-pressed="true"] { background: #fff; color: var(--color-blue); box-shadow: inset 0 0 0 2px var(--color-blue); }
+  @media (max-width: 479px) { .format-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  .tool-split { display: grid; gap: 1.5rem; padding: 1.25rem; outline: 3px solid transparent; outline-offset: 4px; transition: outline-color 0.2s; }
+  .tool-split[data-over="true"] { outline-color: var(--color-blue); }
+  .tool-split > .geo-map { position: relative; inset: auto; min-height: 330px; border-radius: 20px; }
+  .tool-fields { min-width: 0; }
+  @media (min-width: 900px) { .tool-split { grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: 2rem; padding: 1.25rem 1.25rem 1.25rem 2.25rem; } .tool-fields { padding-block: 1rem; } }
+  .tool-text { padding: 0.85rem 1rem; line-height: 1.5; resize: vertical; min-height: 9rem; }
+  .tool-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.25rem; }
+  .tool-pair { display: grid; gap: 1rem 1.25rem; margin-top: 1rem; }
+  .tool-pair fieldset { min-width: 0; }
+  .tool-pair fieldset:disabled { opacity: 0.4; }
+  @media (min-width: 480px) { .tool-pair { grid-template-columns: auto minmax(0, 1fr); } }
+  .swatches { display: flex; gap: 0.25rem; margin-left: -0.35rem; }
+  .swatches button { position: relative; width: 34px; height: 44px; }
+  .swatches button::before { content: ""; position: absolute; inset: 9px 4px; border-radius: 50%; background: var(--c); }
+  .swatches button[aria-pressed="true"]::after { content: ""; position: absolute; inset: 5px 0; border-radius: 50%; border: 2px solid var(--color-ink); }
+  .segments { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 3px; padding: 3px; border-radius: 13px; background: #ececf0; }
+  .segments button { min-height: 40px; padding: 0 0.35rem; border-radius: 10px; background: transparent; font-size: 0.9375rem; white-space: nowrap; }
+  .segments button[aria-pressed="true"] { background: #fff; box-shadow: 0 1px 4px rgb(0 0 0 / 0.14); }
+  .tool-actions { display: grid; gap: 0.6rem; margin-top: 1.5rem; }
+  @media (min-width: 480px) { .tool-actions { grid-template-columns: 1fr 1fr; } }
+
+  @media (max-width: 767px) {
+    .geo-start { aspect-ratio: 1; }
+    .geo-view { display: flex; flex-direction: column; height: auto; background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08); }
+    .geo-view > .geo-map { position: relative; inset: auto; flex: none; height: clamp(300px, 56svh, 460px); }
+    .geo-view > .geo-panel { position: static; width: 100%; border-radius: 0; box-shadow: none; }
+    .geo-list { max-height: 320px; }
+    .geo-controls { right: 10px; top: 10px; grid-auto-flow: column; }
+    .geo-controls button:first-child { border-radius: 13px 0 0 13px; }
+    .geo-controls button:nth-child(3) { border-radius: 0 13px 13px 0; }
+    .geo-controls .geo-switch { margin: 0 0 0 10px; }
+  }
+
+  .field-label { display: block; margin-bottom: 0.45rem; font-size: 0.9rem; line-height: 1.35; letter-spacing: calc(-0.005em + var(--sf-text)); color: var(--color-soft); }
+  .input { width: 100%; min-height: 54px; padding: 0 1rem; border: 1px solid #86868b; border-radius: 12px; background: #fff; color: var(--color-ink); font: 500 1.125rem/1.2 var(--font-sans); font-variant-numeric: inherit; font-variation-settings: inherit; letter-spacing: calc(-0.011em + var(--sf-text)); }
+  .input:focus-visible { outline: 4px solid rgb(0 125 250 / 0.3); outline-offset: 0; border-color: var(--color-blue); border-radius: 12px; }
+}
+
+@media (min-width: 640px) {
+  .title-xl, .title-hero { font-size: clamp(3rem, 5.6vw, 5rem); }
+}
+
+@media (max-width: 767px) {
+  .fit { height: auto; aspect-ratio: 1; }
+  .fit.fit-plan { aspect-ratio: 1.42; }
+  .plan { height: auto; margin-inline: -16px; aspect-ratio: 882 / 660; }
+  .plan-length { font-size: 29px; stroke-width: 12; }
+  .plan-pin circle { r: 17px; }
+  .plan-pin text { font-size: 20px; }
+  .plan-area { font-size: 104px; }
+  .plan .plan-around { font-size: 34px; }
+  .fit.walk { aspect-ratio: 0.875; }
+  .fit.room { aspect-ratio: 1.6; min-height: 0; }
+  .fit.land { aspect-ratio: 1; min-height: 0; }
+  .fit.lawn { aspect-ratio: 1.2; min-height: 0; max-height: none; }
+  .plan-label { font-size: 44px; }
+}
+
+@keyframes walk-pulse {
+  from { scale: 0.35; opacity: 1; }
+  to { scale: 1.15; opacity: 0; }
+}
+@media (max-width: 639px) {
+  .hero-stage { --w: 84vw; }
+  /* Inter: keeps titles that would only just fit on one line on two, as in the other languages. */
+  :root:not([data-font="sf"]) :is(.title-xl, .title-hero, .title) { padding-inline: 3px; }
+  .hero-left { --x0: -0.38; --x1: -0.62; }
+  .hero-right { --x0: 0.38; --x1: 0.62; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
