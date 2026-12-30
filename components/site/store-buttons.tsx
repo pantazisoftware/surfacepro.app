@@ -2,16 +2,16 @@ import { dict } from "@/lib/i18n";
 import type { Lang } from "@/lib/i18n/langs";
 import { appStoreUrl, playUrl } from "@/lib/stores";
 
-/** Both stores, always: the app ships on iPhone and Android. Set in the same font as the rest of the page; the Android one wears Android's own green and shape. */
-export function StoreButtons({ lang, className = "" }: { lang: Lang; className?: string }) {
+/** Both stores, always: the app ships on iPhone and Android. Set in the same font as the rest of the page; the Android one wears Android's own green and shape. Clicks are counted, with the `place` of the buttons on the page (consent.tsx). */
+export function StoreButtons({ lang, place = "page", className = "" }: { lang: Lang; place?: "hero" | "page" | "footer"; className?: string }) {
   const t = dict(lang).store;
   return (
     <div className={`flex flex-col items-center justify-center gap-3 sm:flex-row [&>a]:sm:w-[15.5rem] ${className}`}>
-      <a href={appStoreUrl(lang)} className="btn-store" aria-label={t.iosLabel}>
+      <a href={appStoreUrl(lang)} className="btn-store" data-event="app_store_click" data-place={place} aria-label={t.iosLabel}>
         <AppleIcon />
         {t.ios}
       </a>
-      <a href={playUrl(lang)} className="btn-store btn-android" aria-label={t.androidLabel}>
+      <a href={playUrl(lang)} className="btn-store btn-android" data-event="google_play_click" data-place={place} aria-label={t.androidLabel}>
         <span><PlayIcon /></span>
         {t.android}
       </a>

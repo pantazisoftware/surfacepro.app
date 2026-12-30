@@ -8,7 +8,9 @@ export const site = {
   email: "contact@surfacepro.app",
   x: "https://x.com/eduard_pantazi",
   appStoreId: "6761861093",
-  updated: "2026-12-23",
+  updated: "2026-12-30",
+  /** Part of every icon's address. Raise it when the icons change (also in public/site.webmanifest), or Google and browsers keep the old ones for weeks. */
+  icons: 2,
 } as const;
 
 export const limits = {

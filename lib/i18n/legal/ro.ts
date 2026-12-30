@@ -13,7 +13,7 @@ export const legalRo: LegalDict = {
     points: [
       { name: "Cont", value: "Nu există" },
       { name: "Reclame", value: "Nu există" },
-      { name: "Statistici și urmărire", value: "Nu există" },
+      { name: "Statistici și urmărire în aplicație", value: "Nu există" },
       { name: "Serverele noastre", value: "Nu există" },
     ],
     body: `
@@ -54,7 +54,16 @@ Pro este o achiziție unică în aplicație, procesată de Apple prin App Store 
 Pe Android, AR funcționează cu Servicii Google Play pentru RA (ARCore), oferite de Google LLC și reglementate de [Politica de confidențialitate Google](https://policies.google.com/privacy). Aceeași politică se aplică și pentru Google Maps și Google Play. Serviciile Apple sunt reglementate de [Politica de confidențialitate Apple](https://www.apple.com/legal/privacy/).
 
 ## Acest site
-Pe surfacepro.app nu folosim cookie-uri de analiză sau de publicitate. Site-ul este găzduit de Cloudflare, care prelucrează date tehnice, cum ar fi adresele IP, pentru a livra paginile. Cloudflare îi comunică paginii și țara căreia îi aparține adresa ta IP, pentru ca pagina să afișeze picioare sau metri și să îți propună limba ta. Noi nu stocăm această informație. Dacă alegi o limbă, doar browserul tău o ține minte. Insigna din subsol este încărcată de pe webscore.now. Uneltele pentru hărți deschid fișierele în browser și nu ni le trimit niciodată. Când deschizi un fișier sau introduci coordonate în pagina Vizualizare KML sau în Export Google Earth, harta din fundal este încărcată de la OpenStreetMap, care primește atunci adresa ta IP și partea de hartă pe care o privești. Se aplică [politica de confidențialitate OpenStreetMap](https://osmfoundation.org/wiki/Privacy_Policy).
+Pe surfacepro.app nu folosim cookie-uri de publicitate. Numărăm vizitele cu Repora (repora.ro). Repora primește paginile pe care le deschizi și pagina de pe care vii, cât de mult derulezi, clicurile repetate și erorile dintr-o pagină, clicurile pe butoanele magazinelor, ce unelte gratuite folosești, lățimea ecranului și date tehnice, cum ar fi adresa IP și tipul browserului.
+
+- **Înainte să răspunzi:** Repora rulează de la prima pagină și nu păstrează nimic pe dispozitivul tău. Îți recunoaște browserul după adresa IP și tip până la sfârșitul zilei.
+- **Dacă accepți:** browserul tău păstrează un identificator aleatoriu, ca să putem recunoaște vizitele următoare.
+- **Dacă refuzi:** Repora este blocat, iar identificatorul este șters.
+- **Schimbarea răspunsului:** folosește „Setări cookie-uri” din josul fiecărei pagini. Doar browserul tău ține minte răspunsul.
+
+Numele și conținutul fișierelor pe care le deschizi în uneltele pentru hărți și ce scrii în calculatoare nu fac parte din statistici.
+
+Site-ul este găzduit de Cloudflare, care prelucrează date tehnice, cum ar fi adresele IP, pentru a livra paginile. Cloudflare îi comunică paginii și țara căreia îi aparține adresa ta IP, pentru ca pagina să afișeze picioare sau metri și să îți propună limba ta. Noi nu stocăm această informație. Dacă alegi o limbă, doar browserul tău o ține minte. Insigna din subsol este încărcată de pe webscore.now. Uneltele pentru hărți deschid fișierele în browser și nu ni le trimit niciodată. Când deschizi un fișier sau introduci coordonate în pagina Vizualizare KML sau în Export Google Earth, harta din fundal este încărcată de la OpenStreetMap, care primește atunci adresa ta IP și partea de hartă pe care o privești. Se aplică [politica de confidențialitate OpenStreetMap](https://osmfoundation.org/wiki/Privacy_Policy).
 
 ## Copii
 SurfacePro nu colectează cu bună știință date de la copii sub 13 ani. Aplicația nu are nevoie de date personale pentru a funcționa.

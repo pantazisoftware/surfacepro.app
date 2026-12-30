@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import { useTrackUse } from "@/lib/analytics";
 import { fill, readNumber } from "@/lib/i18n/langs";
 import type { PitchText } from "@/lib/i18n/pitch.en";
 import { ROOF_FOOTPRINT_FT2, ROOF_RUN_FT } from "@/lib/roof";
@@ -125,6 +126,7 @@ function Row({ label, hint, children }: { label: string; hint: string; children:
 }
 
 function Pitch({ t, locale, metric }: Props & { metric: boolean }) {
+  const used = useTrackUse("roof_calculator_use");
   const [areaUnit, perFt2] = metric ? ["m²", M2_PER_FT2] : ["ft²", 1];
   const num = (v: number, digits = 0) => v.toLocaleString(locale, { minimumFractionDigits: digits, maximumFractionDigits: digits });
   const size = (ft: number) => (metric ? `${num(ft * M_PER_FT, ft ? 2 : 0)}\u00a0m` : `${num(ft, ft ? 1 : 0)}\u00a0ft`);
@@ -160,7 +162,7 @@ function Pitch({ t, locale, metric }: Props & { metric: boolean }) {
         label={fill(t.drawing, { pitch: nameOf(pitch), run: size(ROOF_RUN_FT), rise: size(ROOF_RUN_FT * chosen), slope: size(ROOF_RUN_FT * Math.hypot(1, chosen)) })}
       />
       {/* suppressHydrationWarning: Chrome on iPhone writes __gcruniqueid onto forms and fields before React starts. */}
-      <form suppressHydrationWarning className={`${box} mx-auto w-full max-w-[640px]`} onSubmit={(e) => e.preventDefault()}>
+      <form suppressHydrationWarning className={`${box} mx-auto w-full max-w-[640px]`} onChange={used} onSubmit={(e) => e.preventDefault()}>
         <div className="grid grid-cols-2 gap-x-3">
           <Row label={`${t.footprint} (${areaUnit})`} hint={t.footprintFrom}>
             <input suppressHydrationWarning className="input" inputMode="decimal" autoComplete="off" maxLength={12} value={typed} onChange={(e) => setTyped(e.target.value)} />

@@ -26,6 +26,9 @@ export function pageMeta(lang: Lang, page: PageKey): Metadata {
   };
 }
 
+const icon = (file: string) => `/${file}?v=${site.icons}`;
+const png = (name: string, size: number) => ({ url: icon(`${name}.png`), sizes: `${size}x${size}`, type: "image/png" });
+
 export const layoutMeta = (lang: Lang): Metadata => ({
   metadataBase: new URL(site.url),
   title: { default: dict(lang).site.title, template: "%s | SurfacePro" },
@@ -34,14 +37,10 @@ export const layoutMeta = (lang: Lang): Metadata => ({
   creator: site.name,
   itunes: { appId: site.appStoreId },
   robots: { index: true, follow: true },
+  // Google takes a square whose side is a multiple of 48 pixels.
   icons: {
-    icon: [
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
-      { url: "/favicon-48x48.png", sizes: "48x48", type: "image/png" },
-      { url: "/android-chrome-192x192.png", sizes: "192x192", type: "image/png" },
-    ],
-    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+    icon: [{ url: icon("favicon.ico"), sizes: "16x16 32x32 48x48", type: "image/x-icon" }, png("favicon-32x32", 32), png("favicon-48x48", 48), png("android-chrome-96x96", 96), png("android-chrome-192x192", 192)],
+    apple: [png("apple-touch-icon", 180)],
   },
   manifest: "/site.webmanifest",
 });

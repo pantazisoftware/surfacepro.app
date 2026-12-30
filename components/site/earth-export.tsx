@@ -1,6 +1,7 @@
 "use client";
 
 import { useDeferredValue, useMemo, useState } from "react";
+import { track } from "@/lib/analytics";
 import { useUi } from "@/lib/i18n/client";
 import { fill } from "@/lib/i18n/langs";
 import { readText } from "@/lib/geo/read";
@@ -55,7 +56,10 @@ export function EarthExport({ t }: { t: GeoText }) {
   }, [file, text, lonFirst]);
   const loose = !read.shapes.some((s) => s.lines.length || s.areas.length);
   const shapes = useMemo(() => connect(read.shapes, kind, name).map((s) => ({ ...s, color })), [read, kind, name, color]);
-  const download = async (format: Format) => save(await write(format, shapes, name || "map", { color }));
+  const download = async (format: Format) => {
+    save(await write(format, shapes, name || "map", { color }));
+    track("earth_export_download", { category: "tool", label: format });
+  };
   // Coordinates that cannot be read get a sentence of their own: the one for files would not fit.
   const wrong = !file && read.problem;
 

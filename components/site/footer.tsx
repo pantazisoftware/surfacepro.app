@@ -4,6 +4,7 @@ import { dict, facts } from "@/lib/i18n";
 import type { Lang } from "@/lib/i18n/langs";
 import { href } from "@/lib/i18n/routes";
 import { site } from "@/lib/site";
+import { CookieSettings } from "./consent";
 import { Logo } from "./header";
 import { LanguageSwitcher } from "./languages";
 import { StoreButtons } from "./store-buttons";
@@ -19,7 +20,7 @@ export function Footer({ lang }: { lang: Lang }) {
         <div className="wrap">
           <h2 className="title">{t.cta.title}</h2>
           <Tagline text={t.cta.tagline} className="mt-4" />
-          <StoreButtons lang={lang} className="mt-9" />
+          <StoreButtons lang={lang} place="footer" className="mt-9" />
         </div>
         <div className="cta-view" aria-hidden="true">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -34,7 +35,7 @@ export function Footer({ lang }: { lang: Lang }) {
         <div className="wrap site-footer-lists">
           <List title={t.footer.measure} links={links(surfaces)} />
           <List title={t.footer.tools} links={links(tools)} />
-          <List title={t.footer.legal} links={links(["privacy", "terms"])} />
+          <List title={t.footer.legal} links={links(["privacy", "terms"])}><li><CookieSettings /></li></List>
           <div>
             <p>{t.footer.contact}</p>
             <ul>
@@ -53,11 +54,11 @@ export function Footer({ lang }: { lang: Lang }) {
   );
 }
 
-function List({ title, links }: { title: string; links: { href: string; label: string }[] }) {
+function List({ title, links, children }: { title: string; links: { href: string; label: string }[]; children?: React.ReactNode }) {
   return (
     <div>
       <p>{title}</p>
-      <ul>{links.map((l) => <li key={l.href}><Link href={l.href}>{l.label}</Link></li>)}</ul>
+      <ul>{links.map((l) => <li key={l.href}><Link href={l.href}>{l.label}</Link></li>)}{children}</ul>
     </div>
   );
 }

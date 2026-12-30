@@ -339,6 +339,15 @@ export const en = {
 
   /** Short texts inside the visuals and calculators. The only part that is sent to the browser as data, so keep it small. */
   ui: {
+    /** The question about cookies. `settings` is the button in the footer that asks it again. */
+    consent: {
+      name: "Cookies and statistics",
+      text: "We count visits and clicks on this site with Repora. If you accept, your browser keeps an ID so we can recognize your next visit. If you refuse, we stop counting yours.",
+      more: "Privacy Policy",
+      accept: "Accept",
+      refuse: "Refuse",
+      settings: "Cookie settings",
+    },
     area: "Area",
     perimeter: "Perimeter",
     points: "Points",

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTrackUse } from "@/lib/analytics";
 import { useLang, useUi } from "@/lib/i18n/client";
 import { fill, locales, readNumber } from "@/lib/i18n/langs";
 import { M2_PER_FT2, useMetric } from "@/lib/units";
@@ -65,6 +66,7 @@ const toFt: Record<LengthUnit, number> = { ft: 1, in: 1 / 12, yd: 3, m: 3.280839
 const isMetric: Record<LengthUnit, boolean> = { ft: false, in: false, yd: false, mi: false, m: true, cm: true, km: true };
 
 export function SquareFootageCalculator() {
+  const used = useTrackUse("square_footage_calculator_use");
   const { english, ui, t, n, f, money } = useCalc();
   // Until the visitor types, the example follows the units of their country.
   const metric = useMetric();
@@ -88,7 +90,7 @@ export function SquareFootageCalculator() {
   const set = (id: number, patch: Partial<Room>) => setRooms(rooms.map((r) => (r.id === id ? { ...r, ...patch } : r)));
 
   return (
-    <form suppressHydrationWarning className={box} onSubmit={(e) => e.preventDefault()}>
+    <form suppressHydrationWarning className={box} onChange={used} onSubmit={(e) => e.preventDefault()}>
       <Select label={t.measuredIn} value={unit} onChange={(v) => setUnit(v as LengthUnit)} options={units.map((v) => [v, t.units[v]])} />
       <div className="mt-5 space-y-4">
         {rooms.map((r, i) => (
@@ -122,6 +124,7 @@ type AreaUnit = "ft2" | "yd2" | "m2" | "ha" | "ac" | "mi2";
 const toFt2: Record<AreaUnit, number> = { ft2: 1, yd2: 9, m2: 10.7639104, ha: 107639.104, ac: 43560, mi2: 27878400 };
 
 export function AcreageCalculator() {
+  const used = useTrackUse("acreage_calculator_use");
   const { english, ui, t, n, f } = useCalc();
   const [mode, setMode] = useState<"sides" | "area">("sides");
   const metric = useMetric();
@@ -145,7 +148,7 @@ export function AcreageCalculator() {
     : usesMeters ? inM : fill(t.three, { a: inM, b: `${f(acres, 3)} ${ui.acres}`, c: inFt });
 
   return (
-    <form suppressHydrationWarning className={box} onSubmit={(e) => e.preventDefault()}>
+    <form suppressHydrationWarning className={box} onChange={used} onSubmit={(e) => e.preventDefault()}>
       <div className="grid grid-cols-2 gap-1 rounded-xl bg-mist p-1" role="group" aria-label={t.know}>
         {([["sides", t.sides], ["area", t.area]] as const).map(([id, label]) => (
           <button key={id} type="button" aria-pressed={mode === id} onClick={() => setMode(id)} className="min-h-11 rounded-lg font-semibold aria-pressed:bg-white aria-pressed:shadow-sm">{label}</button>
@@ -174,6 +177,7 @@ export function AcreageCalculator() {
 /* ------------------------------------------------------------------- Lawn */
 
 export function LawnCalculator() {
+  const used = useTrackUse("lawn_calculator_use");
   const { ui, t, n, f, plural } = useCalc();
   const metric = useMetric();
   const u = metric ? "m²" : "ft²";
@@ -183,7 +187,7 @@ export function LawnCalculator() {
   const cover = typedCover ?? (metric ? "400" : "5000");
   const bags = n(cover) ? Math.ceil(n(area) / n(cover)) : 0;
   return (
-    <form suppressHydrationWarning className={box} onSubmit={(e) => e.preventDefault()}>
+    <form suppressHydrationWarning className={box} onChange={used} onSubmit={(e) => e.preventDefault()}>
       <div className="grid grid-cols-2 items-end gap-3">
         <Field label={t.lawnArea} suffix={u} value={area} onChange={setArea} />
         <Field label={t.covers} suffix={u} value={cover} onChange={setCover} />

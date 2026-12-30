@@ -345,6 +345,14 @@ export const pl: Dict = {
   },
 
   ui: {
+    consent: {
+      name: "Pliki cookie i\u00a0statystyki",
+      text: "Liczymy wizyty i\u00a0kliknięcia na tej stronie za pomocą Repora. Po akceptacji przeglądarka zachowa identyfikator, po którym rozpoznamy kolejną wizytę. Po odmowie przestaniemy liczyć tę wizytę.",
+      more: "Polityka prywatności",
+      accept: "Akceptuję",
+      refuse: "Odmawiam",
+      settings: "Ustawienia plików cookie",
+    },
     area: "Powierzchnia",
     perimeter: "Obwód",
     points: "Punkty",

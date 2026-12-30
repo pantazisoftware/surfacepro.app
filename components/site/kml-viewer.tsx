@@ -15,7 +15,7 @@ const MOST = 500;
 
 /** Opens map files and shows what is in them, with the size of every shape. `convert` is the address of the converter. */
 export function KmlViewer({ t, convert }: { t: GeoText; convert: string }) {
-  const { file, problem, busy, over, open } = useGeoFile();
+  const { file, problem, busy, over, open } = useGeoFile("kml_viewer_open");
   return (
     <div className="wrap">
       <div className="geo" data-over={over} data-open={!!file} aria-busy={busy}>

@@ -16,7 +16,7 @@ export const legalEn = {
     points: [
       { name: "Account", value: "None" },
       { name: "Ads", value: "None" },
-      { name: "Analytics and tracking", value: "None" },
+      { name: "Analytics and tracking in the app", value: "None" },
       { name: "Our servers", value: "None" },
     ],
     body: `
@@ -57,7 +57,16 @@ Pro is a one-time in-app purchase processed by Apple through the App Store or by
 AR on Android runs on Google Play Services for AR (ARCore), which is provided by Google LLC and governed by the [Google Privacy Policy](https://policies.google.com/privacy). The same policy covers Google Maps and Google Play. Apple’s services are covered by the [Apple Privacy Policy](https://www.apple.com/legal/privacy/).
 
 ## This website
-We do not use analytics or advertising cookies on surfacepro.app. The site is hosted by Cloudflare, which handles technical data such as IP addresses to deliver pages. It also tells the page which country your IP address belongs to, so the page can show feet or meters and offer your language. We do not store it. If you choose a language, only your browser remembers it. The badge in the footer is loaded from webscore.now. The map tools open your files in the browser and never send them to us. Once you open a file or enter coordinates in the KML viewer or the Google Earth export, the map behind it is loaded from OpenStreetMap, which then receives your IP address and the part of the map you look at. Its [privacy policy](https://osmfoundation.org/wiki/Privacy_Policy) applies.
+We do not use advertising cookies on surfacepro.app. We count visits with Repora (repora.ro). It receives the pages you open and the page you came from, how far you scroll, repeated clicks and errors on a page, clicks on the store buttons, which free tools you use, your screen width, and technical data such as your IP address and browser type.
+
+- **Before you answer:** Repora runs from your first page on and keeps nothing on your device. It recognizes your browser by its IP address and type until the end of the day.
+- **If you accept:** your browser keeps a random ID, so we can recognize later visits.
+- **If you refuse:** Repora is blocked and the ID is deleted.
+- **Changing your answer:** use “Cookie settings” at the bottom of every page. Only your browser remembers the answer.
+
+The names and contents of files you open in the map tools, and what you type into the calculators, are not part of the statistics.
+
+The site is hosted by Cloudflare, which handles technical data such as IP addresses to deliver pages. It also tells the page which country your IP address belongs to, so the page can show feet or meters and offer your language. We do not store it. If you choose a language, only your browser remembers it. The badge in the footer is loaded from webscore.now. The map tools open your files in the browser and never send them to us. Once you open a file or enter coordinates in the KML viewer or the Google Earth export, the map behind it is loaded from OpenStreetMap, which then receives your IP address and the part of the map you look at. Its [privacy policy](https://osmfoundation.org/wiki/Privacy_Policy) applies.
 
 ## Children
 SurfacePro does not knowingly collect data from children under 13. The app does not need personal information to work.

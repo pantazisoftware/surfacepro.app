@@ -345,6 +345,14 @@ export const ro: Dict = {
   },
 
   ui: {
+    consent: {
+      name: "Cookie-uri și statistici",
+      text: "Numărăm vizitele și clicurile de pe acest site cu Repora. Dacă accepți, browserul tău păstrează un identificator după care îți recunoaștem următoarea vizită. Dacă refuzi, nu o mai numărăm pe a ta.",
+      more: "Confidențialitate",
+      accept: "Accept",
+      refuse: "Refuz",
+      settings: "Setări cookie-uri",
+    },
     area: "Suprafață",
     perimeter: "Perimetru",
     points: "Puncte",

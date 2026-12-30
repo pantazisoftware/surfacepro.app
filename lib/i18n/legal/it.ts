@@ -13,7 +13,7 @@ export const legalIt: LegalDict = {
     points: [
       { name: "Account", value: "Nessuno" },
       { name: "Pubblicità", value: "Nessuna" },
-      { name: "Analisi e tracciamento", value: "Nessuno" },
+      { name: "Analisi e tracciamento nell’app", value: "Nessuno" },
       { name: "Nostri server", value: "Nessuno" },
     ],
     body: `
@@ -54,7 +54,16 @@ Pro è un acquisto in-app una tantum, gestito da Apple tramite App Store o da Go
 Su Android, AR si basa su Google Play Services per AR (ARCore), fornito da Google LLC e regolato dalle [Norme sulla privacy di Google](https://policies.google.com/privacy). Le stesse norme si applicano a Google Maps e Google Play. I servizi di Apple sono coperti dall’[Informativa sulla privacy di Apple](https://www.apple.com/legal/privacy/).
 
 ## Questo sito web
-Su surfacepro.app non usiamo cookie di analisi o pubblicitari. Il sito è ospitato da Cloudflare, che tratta dati tecnici come gli indirizzi IP per fornire le pagine. Cloudflare comunica inoltre alla pagina a quale Paese appartiene il tuo indirizzo IP, in modo che la pagina possa mostrare piedi o metri e proporti la tua lingua. Noi non conserviamo questo dato. Se scegli una lingua, la ricorda solo il tuo browser. Il badge a piè di pagina viene caricato da webscore.now. Gli strumenti per le mappe aprono i tuoi file nel browser e non ce li inviano mai. Quando apri un file o inserisci coordinate nel visualizzatore KML o nell’esportazione per Google Earth, la mappa di sfondo viene caricata da OpenStreetMap, che riceve così il tuo indirizzo IP e la parte della mappa che guardi. Si applica la sua [informativa sulla privacy](https://osmfoundation.org/wiki/Privacy_Policy).
+Su surfacepro.app non usiamo cookie pubblicitari. Contiamo le visite con Repora (repora.ro). Riceve le pagine che apri e la pagina da cui arrivi, fin dove scorri, i clic ripetuti e gli errori di una pagina, i clic sui pulsanti degli store, quali strumenti gratuiti usi, la larghezza dello schermo e dati tecnici come l’indirizzo IP e il tipo di browser.
+
+- **Prima della risposta:** Repora è attivo dalla prima pagina e non conserva nulla sul tuo dispositivo. Riconosce il browser dall’indirizzo IP e dal tipo fino alla fine della giornata.
+- **Se accetti:** il browser conserva un identificativo casuale, così possiamo riconoscere le visite successive.
+- **Se rifiuti:** Repora viene bloccato e l’identificativo eliminato.
+- **Cambiare risposta:** usa “Impostazioni cookie” in fondo a ogni pagina. La risposta la ricorda solo il tuo browser.
+
+I nomi e i contenuti dei file che apri negli strumenti per le mappe, e ciò che scrivi nei calcolatori, non fanno parte delle statistiche.
+
+Il sito è ospitato da Cloudflare, che tratta dati tecnici come gli indirizzi IP per fornire le pagine. Cloudflare comunica inoltre alla pagina a quale Paese appartiene il tuo indirizzo IP, in modo che la pagina possa mostrare piedi o metri e proporti la tua lingua. Noi non conserviamo questo dato. Se scegli una lingua, la ricorda solo il tuo browser. Il badge a piè di pagina viene caricato da webscore.now. Gli strumenti per le mappe aprono i tuoi file nel browser e non ce li inviano mai. Quando apri un file o inserisci coordinate nel visualizzatore KML o nell’esportazione per Google Earth, la mappa di sfondo viene caricata da OpenStreetMap, che riceve così il tuo indirizzo IP e la parte della mappa che guardi. Si applica la sua [informativa sulla privacy](https://osmfoundation.org/wiki/Privacy_Policy).
 
 ## Minori
 SurfacePro non raccoglie consapevolmente dati di minori di 13 anni. L’app non ha bisogno di informazioni personali per funzionare.

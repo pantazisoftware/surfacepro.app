@@ -40,7 +40,7 @@ export default function Home({ lang }: { lang: Lang }) {
         <h1 className="title-hero">{t.h1}</h1>
         <div className="wrap">
           <p className="tagline mx-auto mt-4 text-soft sm:mt-6">{t.tagline}</p>
-          <StoreButtons lang={lang} className="mt-8 sm:mt-9" />
+          <StoreButtons lang={lang} place="hero" className="mt-8 sm:mt-9" />
         </div>
         <HeroLayers alt={t.heroAlt} />
       </section>

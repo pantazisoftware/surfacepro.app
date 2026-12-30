@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { track } from "@/lib/analytics";
 import { useNum, useUi } from "@/lib/i18n/client";
 import { fill } from "@/lib/i18n/langs";
 import { countPoints } from "@/lib/geo/shapes";
@@ -17,6 +18,11 @@ export function KmlConverter({ t }: { t: GeoText }) {
   // KML until the visitor chooses, or the most wanted format when the file is a KML already.
   const format = chosen ?? (file && ["kml", "kmz"].includes(file.kind) ? "shp" : "kml");
   const label = formats.find((f) => f.id === format)!.label;
+  const download = async () => {
+    if (!file) return;
+    save(await write(format, file.shapes, file.name));
+    track("kml_converter_download", { category: "tool", label: format });
+  };
   return (
     <>
       <form suppressHydrationWarning className="tool-box" onSubmit={(e) => e.preventDefault()} aria-busy={busy}>
@@ -43,7 +49,7 @@ export function KmlConverter({ t }: { t: GeoText }) {
             ))}
           </div>
         </fieldset>
-        <button type="button" className="btn-tool btn-wide mt-6" disabled={!file} onClick={async () => file && save(await write(format, file.shapes, file.name))}>{fill(t.download, { format: label })}</button>
+        <button type="button" className="btn-tool btn-wide mt-6" disabled={!file} onClick={download}>{fill(t.download, { format: label })}</button>
       </form>
       <p className="geo-note">{t.stays}</p>
     </>

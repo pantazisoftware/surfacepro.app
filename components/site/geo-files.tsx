@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { track } from "@/lib/analytics";
 import type { Dict } from "@/lib/i18n/en";
 import { useNum, useUi } from "@/lib/i18n/client";
 import { fill } from "@/lib/i18n/langs";
@@ -15,8 +16,11 @@ export type GeoFile = { name: string; kind: string; shapes: Shape[] };
 /** The file opened last. It stays while the visitor goes from one tool to another, and is gone when the page is left. */
 let last: GeoFile | undefined;
 
-/** The file a tool works on. A file can be chosen with <FilePicker> or dropped anywhere on the page. */
-export function useGeoFile() {
+/** The kinds that are counted by name. Any other ending may be a part of the file's name. */
+const known = ["kml", "kmz", "gpx", "geojson", "json", "csv", "txt", "wkt", "shp", "zip"];
+
+/** The file a tool works on. A file can be chosen with <FilePicker> or dropped anywhere on the page. `event` counts every file that opens. */
+export function useGeoFile(event?: string) {
   const [file, setFile] = useState(() => last);
   const [problem, setProblem] = useState<Problem>();
   const [busy, setBusy] = useState(false);
@@ -37,8 +41,12 @@ export function useGeoFile() {
         const main = files.find((f) => /\.shp$/i.test(f.name)) ?? files[0];
         last = { name: main.name.replace(/\.[^.]{1,8}$/, ""), kind: main.name.split(".").pop()!.toLowerCase(), shapes };
         setFile(last);
+        if (event) track(event, { category: "tool", label: known.includes(last.kind) ? last.kind : "other" });
       } catch (error) {
-        if (mine === turn) setProblem(error instanceof GeoError ? error.problem : "broken");
+        if (mine !== turn) return;
+        const problem = error instanceof GeoError ? error.problem : "broken";
+        setProblem(problem);
+        track("map_file_error", { category: "tool", label: problem });
       }
       if (mine === turn) setBusy(false);
     };
@@ -64,7 +72,7 @@ export function useGeoFile() {
       window.removeEventListener("dragleave", leave);
       window.removeEventListener("drop", drop);
     };
-  }, []);
+  }, [event]);
 
   return { file, problem, busy, over, open: (files: File[]) => open.current(files), clear: () => { last = undefined; setFile(undefined); setProblem(undefined); } };
 }

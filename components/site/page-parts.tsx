@@ -35,7 +35,7 @@ export function Hero({ lang, page, name, h1, tagline, metric, children, stores =
     <div className="wrap">
       <h1 className={`title-xl mx-auto ${photo ? "lg:max-w-none" : ""}`}>{h1}</h1>
       <p className={`tagline mx-auto mt-4 max-w-[24em] sm:mt-5 ${photo ? "text-white/75" : "text-soft"}`}><Units us={tagline} metric={metric} /></p>
-      {stores && <StoreButtons lang={lang} className={photo ? "mt-6 sm:mt-8" : "mt-8 sm:mt-9"} />}
+      {stores && <StoreButtons lang={lang} place="hero" className={photo ? "mt-6 sm:mt-8" : "mt-8 sm:mt-9"} />}
     </div>
   );
   if (photo) return (

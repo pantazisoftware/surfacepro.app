@@ -345,6 +345,14 @@ export const pt: Dict = {
   },
 
   ui: {
+    consent: {
+      name: "Cookies e estatísticas",
+      text: "Contamos as visitas e os cliques neste site com o Repora. Se aceitar, o seu navegador guarda um identificador para reconhecermos a sua próxima visita. Se recusar, deixamos de contar a sua.",
+      more: "Política de privacidade",
+      accept: "Aceitar",
+      refuse: "Recusar",
+      settings: "Definições de cookies",
+    },
     area: "Área",
     perimeter: "Perímetro",
     points: "Pontos",
